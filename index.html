@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Da macchina virtuale a PC reale · Guida al ripristino di Windows 7</title>
-<meta name="description" content="Guida passo-passo per portare su un PC reale il backup di Windows 7 fatto in una macchina virtuale Parallels: solo i dati oppure tutto, programmi compresi.">
+<title>Da macchina virtuale a PC reale · Recupera i file dal backup di Windows 7</title>
+<meta name="description" content="Hai già il backup di Windows 7 fatto con Parallels? Recupera prima un file sul PC. Guida illustrata con un percorso separato per il ripristino completo assistito.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Da macchina virtuale a PC reale">
-<meta property="og:description" content="Portare su un PC vero il backup di Windows 7 fatto con Parallels: solo i dati o tutto, passo per passo.">
+<meta property="og:description" content="Hai già il backup di Windows 7? Parti dal PC e prova con un solo file. Segui i passaggi illustrati dal telefono.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://alessandro-avila.github.io/guida-windows7/">
-<meta property="og:image" content="https://alessandro-avila.github.io/guida-windows7/anteprima.jpg">
+<meta property="og:image" content="https://alessandro-avila.github.io/guida-windows7/anteprima.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Da macchina virtuale a PC reale: guida passo-passo">
@@ -23,27 +23,26 @@
 :root{--bg:#f2f4fa;--card:#fff;--text:#182033;--muted:#5d667b;--border:#e2e6ef;--ok:#047857;--ok-bg:#ecfdf5;--ok-bd:#a7f3d0;--warn:#92400e;--warn-bg:#fffbeb;--warn-bd:#fde68a;--danger:#b91c1c;--danger-bg:#fef2f2;--danger-bd:#fecaca;--info:#1d4ed8;--info-bg:#eff6ff;--info-bd:#bfdbfe;--chip:rgba(37,99,235,.09);--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.08);--navbg:rgba(242,244,250,.88)}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141a2c;--text:#e7eaf3;--muted:#9aa4bb;--border:#26304a;--ok:#6ee7b7;--ok-bg:#0b2a22;--ok-bd:#14532d;--warn:#fcd34d;--warn-bg:#2a2011;--warn-bd:#713f12;--danger:#fca5a5;--danger-bg:#2c1215;--danger-bd:#7f1d1d;--info:#93c5fd;--info-bg:#0f1d3a;--info-bd:#1e3a8a;--chip:rgba(147,197,253,.12);--shadow:0 1px 2px rgba(0,0,0,.5),0 10px 28px rgba(0,0,0,.35);--navbg:rgba(11,16,32,.84)}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
 a{color:var(--info)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--info);outline-offset:3px}
+button{font:inherit;cursor:pointer;color:inherit}
 b,strong{font-weight:700}
 p{margin:10px 0}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--chip);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
 kbd{display:inline-block;font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:5px 7px;border-radius:7px;border:1px solid var(--border);border-bottom-width:3px;background:var(--card);color:var(--text);vertical-align:1px}
 .ui{font-weight:700;color:var(--info);background:var(--chip);padding:1px 6px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:34px 20px 80px;padding-top:max(34px,env(safe-area-inset-top));background:radial-gradient(120% 80% at 0% 0%,rgba(56,189,248,.9) 0%,rgba(56,189,248,0) 55%),radial-gradient(90% 70% at 100% 0%,rgba(192,132,252,.85) 0%,rgba(192,132,252,0) 60%),linear-gradient(140deg,#1e3a8a 0%,#4338ca 55%,#6d28d9 100%)}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:24px 16px 48px;padding-top:max(24px,env(safe-area-inset-top));background:radial-gradient(110% 85% at 0% 0%,rgba(56,189,248,.65),transparent 55%),radial-gradient(90% 70% at 100% 0%,rgba(192,132,252,.65),transparent 60%),linear-gradient(140deg,#1e3a8a 0%,#4338ca 55%,#6d28d9 100%)}
 .hero:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.5px);background-size:18px 18px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
-.kicker{position:relative;display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
-.hero h1{position:relative;margin:14px auto 10px;font-size:clamp(30px,8.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:13em;text-wrap:balance}
+.hero h1{position:relative;margin:0 auto 10px;font-size:clamp(30px,8.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:13em;text-wrap:balance}
 .hero h1 span{color:#fde68a}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.hero h1 span{background:linear-gradient(90deg,#a5f3fc,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}}
-.lead{position:relative;margin:0 auto;max-width:31em;opacity:.94}
-.illus{position:relative;display:block;width:100%;max-width:380px;margin:20px auto 4px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
-.badges{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
-.badge{font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3)}
-.wave{position:absolute;left:0;bottom:-1px;width:100%;height:48px;display:block}
+.lead{position:relative;margin:0 auto;max-width:31em;line-height:1.4;text-wrap:balance}
+.illus{position:relative;display:block;width:100%;max-width:360px;margin:14px auto 0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+.badge{position:relative;display:inline-block;margin-top:12px;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(22,18,108,.3);border:1px solid rgba(255,255,255,.35)}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:34px;display:block}
 .wave path{fill:var(--bg)}
 .flow{animation:flow 1.1s linear infinite}
 .led{animation:blink 1.6s ease-in-out infinite}
@@ -52,103 +51,110 @@ kbd{display:inline-block;font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,Conso
 
 /* Navigazione */
 .nav{position:-webkit-sticky;position:sticky;top:0;z-index:30;background:var(--navbg);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px)}
-.toc{display:flex;gap:8px;overflow-x:auto;max-width:1000px;margin:0 auto;padding:10px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.toc a:first-child{margin-left:auto}
-.toc a:last-child{margin-right:auto}
-.toc::-webkit-scrollbar{display:none}
-.toc a{flex:none;display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);padding:6px 13px 6px 7px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.toc{display:flex;justify-content:center;gap:8px;margin:0 auto;padding:8px}
+.toc a{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);padding:6px 12px 6px 7px;min-height:44px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,.06)}
 .toc i{font-style:normal;width:22px;height:22px;border-radius:50%;line-height:22px;text-align:center;font-size:12px;font-weight:900;color:#fff;background:var(--g)}
 
 /* Layout e card */
-.wrap{max-width:760px;margin:0 auto;padding:6px 14px 90px}
-section[id],li[id],h3[id],details[id]{scroll-margin-top:72px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 20px}
+[id]{scroll-margin-top:76px}
+/* I collegamenti funzionano anche quando l'anteprima non esegue JavaScript. */
+@media screen{
+  .wrap>section:not(#strade):not(:target){display:none}
+  .wrap>section:not(#strade):not(:target):has(:target){display:block}
+  body:has(.wrap>section:not(#strade):target,.wrap>section :target) .hero,
+  .wrap:has(>section:not(#strade):target,>section :target) #strade{display:none}
+}
 .card{--g:linear-gradient(135deg,#3b82f6,#6366f1);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:22px 18px 18px;margin:16px 0}
 .card:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--g)}
-.t-teal{--g:linear-gradient(135deg,#14b8a6,#0ea5e9)}
-.t-violet{--g:linear-gradient(135deg,#8b5cf6,#d946ef)}
-.t-amber{--g:linear-gradient(135deg,#f59e0b,#f97316)}
-.t-blue{--g:linear-gradient(135deg,#3b82f6,#6366f1)}
-.t-green{--g:linear-gradient(135deg,#22c55e,#059669)}
-.t-red{--g:linear-gradient(135deg,#ef4444,#ec4899)}
-.t-cyan{--g:linear-gradient(135deg,#06b6d4,#3b82f6)}
+.card:focus-visible{outline:2px solid var(--info-bd);outline-offset:2px}
+.t-teal{--g:linear-gradient(135deg,#047857,#036985)}
+.t-violet{--g:linear-gradient(135deg,#6943d5,#ad299e)}
+.t-amber{--g:linear-gradient(135deg,#ad5508,#c2340a)}
+.t-blue{--g:linear-gradient(135deg,#1d65cf,#5043c7)}
+.t-green{--g:linear-gradient(135deg,#148137,#02715a)}
+.t-red{--g:linear-gradient(135deg,#c32733,#b51f71)}
+.t-cyan{--g:linear-gradient(135deg,#067394,#2d56c5)}
 .sec-head{display:flex;align-items:center;gap:13px;margin-bottom:10px}
-.sec-icon{flex:none;width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;background:var(--g);box-shadow:0 8px 18px -6px rgba(67,56,202,.55)}
-h2{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.sec-icon{flex:none;width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;background:var(--g);box-shadow:0 6px 14px -6px rgba(16,24,40,.35)}
+h2{margin:0;font-size:23px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.card h3{font-size:19px;line-height:1.3;margin:22px 0 8px}
 .sec-sub{margin:4px 0 0;color:var(--muted);font-size:14.5px}
 .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd);margin-right:4px;vertical-align:1px}
 .tag.alt{background:var(--info-bg);color:var(--info);border-color:var(--info-bd)}
-.hint{font-size:14.5px;color:var(--muted);margin:8px 0 0}
+.hint{font-size:15px;color:var(--muted);margin:10px 0 0}
+.expect{margin:18px 0;padding:12px 16px;border-radius:16px;border:1px solid var(--ok-bd);background:var(--ok-bg);font-size:16px}
+.expect>b:first-child{display:block;color:var(--ok);margin-bottom:3px}
+.pager{display:flex;gap:10px;align-items:stretch;justify-content:space-between;flex-wrap:wrap;margin:22px 0 2px}
+.pager a,.close-zoom,.enlarge,.reset{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--info);font-weight:700;text-decoration:none;text-align:center;line-height:1.35}
+.return-step{display:inline-block;padding:10px 0;font-weight:700}
+.return-step[hidden]{display:none}
+.pager .next{background:var(--g);color:white;border:0;flex-grow:1;max-width:24em}
+.pager .next:after{content:"›";font-size:23px;margin-left:10px;line-height:1}
+.pager .back:before{content:"‹";font-size:23px;margin-right:8px;line-height:1}
+.options{display:grid;gap:12px;margin:18px 0}
+.options a{display:block;background:var(--info-bg);border:1px solid var(--info-bd);border-radius:14px;font-weight:700;padding:13px 14px;text-decoration:none}
+.options small{display:block;font-size:15px;font-weight:400;color:var(--text);margin-top:4px}
+.pager a,.options a,.path,.toc a,button{transition:transform .18s cubic-bezier(.25,.46,.45,.94),box-shadow .18s}
+@media (hover:hover){
+  .pager a:hover,.options a:hover,.path:hover,.toc a:hover,button:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+}
 
 /* Box colorati */
 .callout{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px solid;margin:14px 0;font-size:16px;text-align:left}
 .callout .ico{flex:none;font-size:22px;line-height:1.25}
 .callout.danger{background:var(--danger-bg);border-color:var(--danger-bd)}
 .callout.danger strong{color:var(--danger)}
-.callout.info{background:var(--info-bg);border-color:var(--info-bd)}
-.callout.ok{background:var(--ok-bg);border-color:var(--ok-bd)}
 .callout.warn{background:var(--warn-bg);border-color:var(--warn-bd)}
-.callout.big{font-size:17px}
+.callout b:first-child,.callout strong:first-child{display:block;margin-bottom:2px}
 
-/* Checklist (funziona anche senza JavaScript) */
-#serve{counter-reset:done}
-.checklist{list-style:none;margin:12px 0 0;padding:0}
-.checklist li{margin:0 0 10px}
-.check{position:relative;display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--border);border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s}
-.check input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.check input:checked{counter-increment:done}
-.box{flex:none;width:28px;height:28px;margin-top:1px;border-radius:9px;border:2px solid #aab3c7;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.box:after{content:"✓";color:#fff;font-weight:900;font-size:17px;line-height:1;transform:scale(0);transition:transform .2s}
-.check input:checked+.box{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent}
-.check input:checked+.box:after{transform:scale(1)}
-.check input:focus-visible+.box{outline:3px solid #60a5fa;outline-offset:2px}
+/* Le istruzioni irreversibili restano nascoste finché manca anche una sola verifica. */
+fieldset{padding:0;min-width:0;border:0;margin:18px 0}
+legend{font-size:19px;line-height:1.3;font-weight:700;margin-bottom:12px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--border);border-radius:14px;cursor:pointer;margin-bottom:10px;font-size:16px}
+.check input{flex:none;margin:1px 0 0;width:23px;height:23px;accent-color:#047857}
 .check:has(input:checked){background:var(--ok-bg);border-color:var(--ok-bd)}
-.txt>b{display:block;font-size:17px;line-height:1.3}
-.txt>span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
-.progress{display:flex;align-items:center;gap:12px;margin:4px 0 0}
-.pbar{flex:1;display:flex;gap:5px}
-.pbar i{flex:1;height:9px;border-radius:99px;background:var(--border);transition:background .3s}
-#serve:has(#c1:checked) .s1,#serve:has(#c2:checked) .s2,#serve:has(#c3:checked) .s3,#serve:has(#c4:checked) .s4,#serve:has(#c5:checked) .s5,#serve:has(#c6:checked) .s6{background:linear-gradient(90deg,#34d399,#059669)}
-.count{font-size:14.5px;font-weight:800;color:var(--muted);white-space:nowrap}
-.count:before{content:counter(done) " su 6 pronti"}
-.all-ready{display:none}
-#serve:not(:has(.checklist input:not(:checked))) .all-ready{display:flex}
+.reset{font-size:15px}
+.approved{display:none}
+#controlli:valid .approved{display:block}
+#controlli:valid .blocked{display:none}
 
 /* Passi numerati */
 .steps{list-style:none;margin:14px 0 4px;padding:0;counter-reset:step}
 .steps>li{position:relative;counter-increment:step;padding:0 0 18px 48px;min-height:36px}
-.steps>li:before{content:counter(step);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;font-size:16px;line-height:34px;text-align:center;box-shadow:0 6px 14px -6px rgba(67,56,202,.6)}
+.steps>li:before{content:counter(step);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;font-size:16px;line-height:34px;text-align:center;box-shadow:0 6px 14px -6px rgba(16,24,40,.35)}
 .steps>li:after{content:"";position:absolute;left:16px;top:37px;bottom:5px;width:2px;border-radius:2px;background:var(--border)}
 .steps>li:last-child{padding-bottom:4px}
 .steps>li:last-child:after{display:none}
-.ticks{list-style:none;padding:0;margin:12px 0}
-.ticks li{position:relative;padding:8px 0 8px 36px;border-bottom:1px dashed var(--border)}
-.ticks li:last-child{border-bottom:0}
-.ticks li:before{content:"✓";position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:8px;background:var(--g);color:#fff;font-weight:900;font-size:14px;line-height:24px;text-align:center}
 
 /* Ricostruzioni delle schermate */
-figure{margin:14px 0 6px}
-figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
+figure{margin:16px 0 10px}
+figcaption{font-size:14px;color:var(--muted);margin-top:9px;text-align:center}
 .mock{border-radius:14px;overflow:hidden;font-size:14px;border:1px solid rgba(0,0,0,.08);box-shadow:0 14px 30px -12px rgba(2,6,23,.45)}
-.bios{background:#1838b5;color:#e0e7ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.bios .bt{background:#cdd2dc;color:#1838b5;font-weight:800;text-align:center;padding:7px;letter-spacing:.06em;font-size:13px}
-.bios .tabs{display:flex;gap:2px;background:#cdd2dc;padding:0 8px;font-size:12px;color:#334155;overflow:hidden}
-.bios .tabs span{padding:3px 8px}
-.bios .tabs .on{background:#1838b5;color:#fff;border-radius:4px 4px 0 0}
-.bios .rows{padding:10px 14px 12px}
-.bios .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.2)}
-.bios .row:last-child{border-bottom:0}
-.bios .row b{color:#fde047;white-space:nowrap}
-.bios .bf{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#122b8c;color:#a5b4fc;font-size:12px;padding:7px 14px}
+.enlarge{display:flex;margin:10px auto 0;font-size:14px;background:var(--info-bg);min-height:44px;padding:6px 15px}
+.can-zoom .mock{cursor:zoom-in}
+.viewer{width:min(96%,960px);max-width:96%;max-height:94vh;max-height:94dvh;padding:12px;border:none;border-radius:20px;color:var(--text);background:var(--card);box-shadow:var(--shadow)}
+.viewer:not([open]){display:none}
+.viewer[open]{display:flex;flex-direction:column;gap:10px}
+.viewer::backdrop{background:rgba(6,14,33,.8)}
+.viewer-tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.viewer-tools b{font-size:16px}
+.close-zoom{font-size:16px}
+.pan{overflow:auto;overscroll-behavior:contain;padding:6px}
+.pan .mock{zoom:1.6;min-width:280px;box-shadow:none}
+body:has(.viewer[open]){overflow:hidden}
 .bootm{background:#0d0d0d;color:#d4d4d4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:14px 12px}
-.bootm .bt{color:#a3a3a3;margin:0 0 10px 2px;font-size:13px}
-.bootm .it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;margin-bottom:5px}
-.bootm .no .lbl{color:#8a8a8a;text-decoration:line-through;text-decoration-color:#ef4444}
-.bootm .yes{background:#f5f5f5;color:#111;font-weight:800;animation:pulseG 2s ease-in-out infinite}
-.bootm .bh{color:#8a8a8a;font-size:12px;margin:10px 2px 0}
-.pill{flex:none;font:800 11.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:5px 8px;border-radius:999px;color:#fff;white-space:nowrap}
-.pill.ok{background:#16a34a}.pill.ko{background:#dc2626}
-@keyframes pulseG{0%,100%{box-shadow:0 0 0 3px #22c55e,0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 3px #22c55e,0 0 0 10px rgba(34,197,94,0)}}
-@keyframes pulseA{0%,100%{box-shadow:0 0 0 3px #f59e0b,0 0 0 0 rgba(245,158,11,.5)}50%{box-shadow:0 0 0 3px #f59e0b,0 0 0 10px rgba(245,158,11,0)}}
+.bootm .bt,.bootm .bh{color:#cbd5e1;margin:6px 2px;font-size:13px}
+.bootm .it{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:8px;margin:7px 0}
+.pill{font:800 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:5px 8px;border-radius:999px;color:#fff}
+.pill.ok{background:#475569}.pill.ko{background:#b91c1c}
+.boot-choices{display:flex;gap:8px;flex-wrap:wrap}
+.boot-choices label{display:flex;align-items:center;gap:8px;flex:1 1 105px;min-height:46px;padding:8px;border-radius:14px;border:1px solid var(--border);cursor:pointer;font-weight:700}
+.boot-choices input{width:20px;height:20px;margin:0;accent-color:#047857}
+.boot-choices label:has(:checked){color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
+body:has([name=fw][value=uefi]:checked) .bios-row,body:has([name=fw][value=bios]:checked) .uefi-row{display:none}
+body:has([name=fw]:checked) .bootm .it{color:#111;background:#fff6bf;font-weight:700}
+body:has([name=fw]:checked) .bootm .pill{background:#067047}
 .w7{padding:18px 14px;background:radial-gradient(110% 80% at 15% 0%,#6cc6f0 0%,rgba(108,198,240,0) 55%),radial-gradient(80% 70% at 100% 100%,#49a36b 0%,rgba(73,163,107,0) 60%),linear-gradient(160deg,#2277bd,#0b3d77)}
 .win{background:#fff;border-radius:8px;overflow:hidden;color:#1f2937;border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .tb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 10px;font-size:13px;color:#1e3a5f;background:linear-gradient(#e4eef8,#bed3ea);border-bottom:1px solid #9fb8d3}
@@ -159,30 +165,26 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
 .w7 .inst .pill{position:absolute;top:-11px;right:-18px}
 .w7 .links{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;font-size:13.5px}
 .lnk{color:#1d5fb0;text-decoration:underline}
-.lnk.dim{opacity:.5}
-.lnk.hl{font-weight:800;background:#fff6bf;padding:3px 7px;border-radius:6px;animation:pulseA 2s ease-in-out infinite}
+.lnk.hl{display:inline-block;font-weight:800;background:#fff6bf;padding:3px 7px;border-radius:6px;box-shadow:0 0 0 2px #f59e0b}
 .tap{display:table;margin:8px 0 0 2px;font:800 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#92400e;background:#fde68a;padding:5px 8px;border-radius:999px}
 .dlg .bd{padding:14px;background:#f4f7fb;font-size:14px;color:#1f2937}
 .opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;margin-bottom:6px;line-height:1.35}
 .opt .rd{flex:none;position:relative;width:16px;height:16px;margin-top:2px;border-radius:50%;border:2px solid #7b8ba1;background:#fff}
-.opt.on{background:#fff6bf;animation:pulseA 2s ease-in-out infinite}
+.opt.on{background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b}
 .opt.on .rd:after{content:"";position:absolute;top:3px;left:3px;right:3px;bottom:3px;border-radius:50%;background:#1d5fb0}
 .opt .cb{flex:none;width:17px;height:17px;margin-top:1px;border-radius:3px;border:2px solid #7b8ba1;background:#fff;font-size:12px;line-height:13px;text-align:center;font-weight:900;color:#1d5fb0}
-.opt.dimmed{opacity:.55}
+.opt.dimmed,.lnk.dim{color:#52647a}
 .btns{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:10px}
 .btns.left{justify-content:flex-start}
 .btn{padding:5px 12px;border-radius:4px;border:1px solid #8ea4bd;background:linear-gradient(#fdfdfd,#e2e9f1);font-size:12.5px;color:#1f2937}
 .btn.pri{border-color:#3b82f6;box-shadow:inset 0 0 0 1px #93c5fd}
-.btn.hl{background:#fff6bf;border-color:#f59e0b;font-weight:700;animation:pulseA 2s ease-in-out infinite}
-.btn.off{opacity:.5}
+.btn.hl{background:#fff6bf;border-color:#f59e0b;font-weight:700;box-shadow:0 0 0 1px #f59e0b}
+.btn.off{color:#52647a}
 
-/* Altre ricostruzioni: prompt, Gestione disco, Mac/Parallels, finestre di Windows 7 */
-.cap{display:inline-block;margin-left:6px;font:800 11.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#92400e;background:#fde68a;padding:4px 7px;border-radius:999px;white-space:nowrap;vertical-align:1px}
+/* Gestione disco e finestre di Windows 7 e Parallels */
 .h7{margin:0 0 10px;color:#1e3287;font-size:15.5px;font-weight:600}
 .sub7{margin:6px 0 0;color:#4b5563;font-size:12.5px}
-.sel7{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 0 8px 36px;padding:6px 8px;border:1px solid #9aaabd;border-radius:3px;background:#fff;font-size:12.5px}
-.sel7:after{content:"▾";color:#4b5563}
-.info7{margin:-2px 0 8px 36px;padding:8px 10px;border:1px solid #c5cfdb;border-radius:4px;background:#fff;font-size:12.5px;line-height:1.55;color:#4b5563}
+.info7{margin:6px 0 10px;padding:8px 10px;border:1px solid #c5cfdb;border-radius:4px;background:#fff;font-size:13px;line-height:1.55;color:#4b5563}
 .info7 b{color:#111;font-weight:600}
 .fld{display:flex;flex-direction:column;gap:3px;text-align:left;margin:0 0 9px;font-size:12.5px;color:#374151}
 .fld span{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border:1px solid #9aaabd;border-radius:3px;background:#fff;color:#111}
@@ -190,9 +192,7 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
 .msg7{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5}
 .msg7 .ic{flex:none;font-size:26px;line-height:1}
 .prog7{height:16px;margin:10px 0 4px;border:1px solid #8c9fb5;border-radius:3px;background:#e6e6e6;overflow:hidden}
-.prog7 i{position:relative;display:block;width:58%;height:100%;overflow:hidden;background:linear-gradient(#b4eaa9,#4cbb3c 50%,#37a52a 51%,#5bd04a)}
-.prog7 i:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 2.2s linear infinite}
-@keyframes shine{to{left:110%}}
+.prog7 i{display:block;width:58%;height:100%;background:linear-gradient(#b4eaa9,#4cbb3c 50%,#37a52a 51%,#5bd04a)}
 .dm .bd{background:#fff;padding:10px 10px 12px;font-size:11.5px;line-height:1.35;color:#111}
 .disk{display:flex;gap:3px}
 .disk>div{min-width:0;padding:4px 6px 5px;border:1px solid #c4c9d0;overflow-wrap:break-word}
@@ -201,102 +201,61 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
 .dh b{color:#111}
 .disk .pt{flex:1;border-top:7px solid #1f4fd1}
 .disk .rs{flex:0 0 78px}
-.disk .na{border-top-color:#111;background:repeating-linear-gradient(135deg,#fff 0 6px,#ececec 6px 12px)}
-.disk .pick{background:#fffbe6;box-shadow:inset 0 0 0 2px #f59e0b}
-.brk{margin:6px 0 0;padding-top:12px;position:relative;text-align:center;font-weight:800;color:#92400e;font-size:12px}
-.brk:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border:2px solid #f59e0b;border-top:0;border-radius:0 0 7px 7px}
-.ctx{position:relative;z-index:1;width:172px;margin:-6px 6px 0 auto;padding:2px;background:#f7f7f7;border:1px solid #979797;box-shadow:3px 4px 10px rgba(0,0,0,.3);font-size:12px}
+.dh mark{display:inline-block;background:#fff6bf;border:2px solid #f59e0b;border-radius:4px;padding:3px;font-weight:700}
+.ctx{position:relative;z-index:1;width:172px;max-width:100%;padding:2px;background:#f7f7f7;border:1px solid #979797;box-shadow:3px 4px 10px rgba(0,0,0,.3);font-size:13px;color:#111}
 .ctx div{padding:4px 10px 4px 20px}
-.ctx .dis{color:#a3a3a3}
 .ctx .hl{background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b;font-weight:700}
 .ctx hr{border:0;border-top:1px solid #d4d4d4;margin:2px 0}
-.brk+.ctx{margin-top:8px}
+.desk7{display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#2277bd,#0b3d77);gap:4px;padding:16px 10px}
+.desk7 .ctx div{padding:5px 8px}
+.desk7 .ctx+.ctx{margin-top:36px}
 .mdesk{padding-bottom:14px;background:linear-gradient(150deg,#4f7cf3,#8b5cf6 60%,#ec4899);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.mbar{display:flex;gap:12px;align-items:center;padding:4px 10px;background:rgba(245,245,247,.94);color:#1d1d1f;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden}
+.mbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 10px;background:rgba(245,245,247,.94);color:#1d1d1f;font-size:13px;font-weight:600;line-height:1.5}
 .mbar .on{background:#2f6fea;color:#fff;border-radius:4px;padding:0 6px}
-.mrow{display:flex;align-items:flex-start;padding:2px 0 0 8px}
-.mn{flex:none;width:132px;padding:4px;border-radius:7px;background:rgba(248,248,250,.98);box-shadow:0 10px 25px rgba(0,0,0,.3);color:#1d1d1f;font-size:12px;line-height:1.35}
-.mn div{display:flex;justify-content:space-between;gap:6px;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.mrow{display:flex;align-items:flex-start;padding:4px 8px}
+.mn{width:155px;padding:4px;border-radius:7px;background:#f8f8fa;box-shadow:0 10px 25px rgba(0,0,0,.3);color:#1d1d1f;font-size:13px;line-height:1.35}
+.mn div{display:flex;justify-content:space-between;gap:6px;padding:3px 7px;border-radius:4px}
 .mn .sel{background:#2f6fea;color:#fff}
 .mn hr{border:0;border-top:1px solid #dedede;margin:3px 6px}
-.mn.sub{width:124px;margin:75px 0 0 -8px}
+.mn.sub{margin-top:32px}
 .fnd{background:#fff;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 .fnd .tbm{display:flex;align-items:center;gap:12px;padding:8px 10px;background:linear-gradient(#ececec,#dedede);border-bottom:1px solid #c8c8c8;font-size:12.5px;font-weight:700}
 .lights{display:flex;gap:6px}
 .lights i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
 .lights i+i{background:#febc2e}
 .lights i+i+i{background:#28c840}
-.fnd .bd{display:flex}
-.fnd .side{flex:none;width:84px;padding:8px 6px;background:#f3f3f5;border-right:1px solid #e3e3e3;font-size:11.5px;color:#6b7280}
-.fnd .side b{display:block;margin-bottom:4px;font-size:10.5px;color:#9ca3af;text-transform:uppercase}
-.fnd .side .on{padding:3px 5px;border-radius:5px;background:#dcdce1;color:#1d1d1f;font-weight:600}
-.fnd .ls{flex:1;min-width:0;padding:8px;font-size:12.5px}
+.fnd .ls{padding:12px;font-size:14px}
 .fnd .r{display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:6px}
-.fnd .r.l2{padding-left:26px}
 .fnd .r.hl{background:#fff6bf;box-shadow:0 0 0 2px #f59e0b}
-.fnd .r small{margin-left:auto;color:#9ca3af}
 .fold{flex:none;position:relative;width:20px;height:14px;margin-top:3px;border-radius:2px 3px 3px 3px;background:linear-gradient(#8ccffb,#4aa8f0)}
 .fold:before{content:"";position:absolute;left:0;top:-3px;width:9px;height:4px;border-radius:2px 2px 0 0;background:#4aa8f0}
 .tree{background:#fff;padding:8px 10px;font-size:12.5px;line-height:1.9;color:#111}
-.tree div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree div{overflow-wrap:anywhere}
 .tree .l1{padding-left:14px}
 .tree .l2{padding-left:32px}
 .tree .warn{background:#fff6bf;border-radius:4px}
 .tree .warn:before{content:"⚠️";margin-right:6px}
-.pf .tool{display:flex;flex-wrap:wrap;gap:4px;padding:5px 8px;background:linear-gradient(#f5f9fd,#e1eaf4);border-bottom:1px solid #c5d3e2;font-size:12px;color:#1e3a5f}
-.pf .tool span{padding:3px 8px;border-radius:3px}
-.pf .tool .hl{background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b;font-weight:700;animation:pulseA 2s ease-in-out infinite}
-.pf .rows{background:#fff;font-size:12.5px;color:#111}
-.pf .r{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid #f0f0f0}
-.pf .r.sel{background:#cce8ff;box-shadow:inset 0 0 0 1px #99d1ff;font-weight:700}
-.pf .r small{color:#6b7280;font-weight:400;text-align:right}
-
-/* Verifica, appunti e scelte */
-.t-indigo{--g:linear-gradient(135deg,#6366f1,#0ea5e9)}
-.vlist{list-style:none;margin:12px 0 0;padding:0}
-.vlist li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--border)}
-.vlist li:last-child{border-bottom:0}
-.st{flex:none;width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff}
-.st.ok{background:linear-gradient(135deg,#22c55e,#059669)}
-.st.at{background:linear-gradient(135deg,#f59e0b,#f97316)}
-.st.in{background:linear-gradient(135deg,#3b82f6,#6366f1)}
-.vlist p{margin:2px 0 0;color:var(--muted);font-size:15px}
-.note{margin:14px 0 6px;padding:12px 14px;border:2px dashed var(--border);border-radius:16px}
-.note>b{display:block;margin-bottom:4px}
-.choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
-.choice>span:first-child{flex-basis:100%;font-size:13.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.chip{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.chip span{display:inline-block;padding:6px 11px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:14px;font-weight:700}
-.chip input:checked+span{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent;color:#fff}
-.chip input:focus-visible+span{outline:3px solid #60a5fa;outline-offset:2px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.split>div{padding:12px 14px;border:1px solid var(--border);border-radius:14px;font-size:15px}
-.split h4{margin:0 0 6px;font-size:15px}
-@media (max-width:430px){.split{grid-template-columns:1fr}}
-.chip span{border-radius:16px}
-.mrow.az{padding-left:112px}
-.mrow.az .mn{width:150px}
 .st7{display:flex;align-items:flex-start;padding:10px;background:linear-gradient(160deg,#2a64a8,#0e2c57)}
-.st7 .rp{flex:0 0 136px;padding:5px;border-radius:6px;background:rgba(8,26,54,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);color:#fff;font-size:12.5px}
-.st7 .rp div{padding:4px 8px;border-radius:4px;white-space:nowrap}
+.st7 .rp{flex:0 1 155px;padding:5px;border-radius:6px;background:rgba(8,26,54,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);color:#fff;font-size:13px}
+.st7 .rp div{padding:4px 8px;border-radius:4px}
 .st7 .rp .on{background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);font-weight:700}
-.st7 .ctx{flex:0 1 190px;width:auto;margin:74px 0 0 -10px}
-.sys7{display:flex;background:#fff;color:#111;font-size:12px;line-height:1.35}
-.sys7 .lp{flex:0 0 96px;padding:8px;background:linear-gradient(#eef4fb,#dfe9f5);border-right:1px solid #cfdbe8}
-.sys7 .lp div{margin-bottom:9px;overflow-wrap:break-word}
+.st7 .ctx{flex:0 1 175px;width:auto;margin-top:56px}
+.st7 .ctx div{padding:4px 8px}
+.sys7{display:flex;background:#fff;color:#111;font-size:13px;line-height:1.4}
+.sys7 .lp{flex:0 0 32%;max-width:190px;padding:10px;background:linear-gradient(#eef4fb,#dfe9f5);border-right:1px solid #cfdbe8}
+.sys7 .lp div{margin-bottom:9px}
 .sys7 .lk{color:#1d5fb0}
-.sys7 .lk.hl{padding:2px 4px;border-radius:3px;background:#fff6bf;box-shadow:0 0 0 2px #f59e0b;font-weight:700}
+.sys7 .lk.hl{padding:5px 7px;border-radius:3px;background:#fff6bf;box-shadow:0 0 0 2px #f59e0b;font-weight:700}
 .sys7 .mp{flex:1;min-width:0;padding:10px}
 .sys7 .h7{font-size:14px}
 .kv{display:flex;flex-direction:column;padding:5px 6px;border-bottom:1px solid #eef0f3}
-.kv span{color:#6b7280;font-size:11.5px}
+.kv span{color:#4b5563;font-size:12.5px}
 .kv b{font-weight:600}
 .kv.hl{border-radius:4px;background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 10px;background:#f3f6fa;border-bottom:1px solid #d5dde7;font-size:11.5px;color:#4b5563}
 .crumb .on{padding:1px 5px;border-radius:3px;background:#fff6bf;box-shadow:0 0 0 2px #f59e0b;color:#111;font-weight:700}
 .tray{padding:14px 10px 0;background:linear-gradient(160deg,#4a86c7,#1d4f8a)}
-.tray .pop{width:196px;margin:0 0 8px auto;padding:3px;background:#f7f7f7;border:1px solid #979797;box-shadow:3px 4px 10px rgba(0,0,0,.3);font-size:12px;color:#111}
+.tray .pop{width:216px;max-width:100%;margin:0 0 8px auto;padding:3px;background:#f7f7f7;border:1px solid #979797;box-shadow:3px 4px 10px rgba(0,0,0,.3);font-size:13px;color:#111}
 .tray .pop div{padding:5px 10px}
 .tray .pop .dis{color:#555}
 .tray .pop .hl{background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b;font-weight:700}
@@ -306,9 +265,7 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
 .ru{padding:10px 12px 12px;background:#f0f0f0;color:#111;font-size:12.5px}
 .ru .rh{margin:0 0 8px;padding-bottom:3px;border-bottom:1px solid #c9c9c9;font-size:14px;font-weight:600}
 .ru .fld span{border-color:#a9a9a9;border-radius:2px}
-.ru .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ru .rbtn{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:-4px 0 8px}
-.ru .stat{margin:4px 0 10px;padding:5px;border:1px solid #a9a9a9;background:#06b025;color:#fff;font-weight:700;text-align:center;letter-spacing:.05em}
 
 /* Domande frequenti e glossario */
 .faq{border:1px solid var(--border);border-radius:16px;margin:10px 0;background:var(--card);transition:box-shadow .2s}
@@ -320,116 +277,143 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
 .faq .a{padding:0 14px 14px}
 .faq .a p:first-child{margin-top:0}
 .faq .a p:last-child{margin-bottom:0}
-.gloss{margin-top:18px}
 dl{margin:0}
 dt{font-weight:800;margin-top:12px}
 dt:first-child{margin-top:0}
 dd{margin:3px 0 0;color:var(--muted)}
 
-.foot{text-align:center;color:var(--muted);font-size:13.5px;margin-top:22px}
-.totop{position:fixed;right:16px;bottom:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-size:22px;font-weight:900;background:linear-gradient(135deg,#4338ca,#7c3aed);box-shadow:0 10px 24px -8px rgba(67,56,202,.7)}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+.foot a{display:inline-block;padding:10px}
 
-@media (min-width:700px){.card{padding:28px 28px 22px}.hero{padding-bottom:96px}}
+@media (min-width:700px){.card{padding:28px 28px 22px}.hero{padding:32px 20px 54px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media print{.nav,.totop{display:none!important}body{background:#fff}.hero,.mock,.sec-icon,.steps>li:before,.ticks li:before,.card:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{box-shadow:none}.mock,.callout,figure{break-inside:avoid}}
+@media print{
+  .nav,.pager,.enlarge,.viewer,.reset,.return-step{display:none!important}
+  body{background:white;color:black}
+  .hero,.mock,.sec-icon,.steps>li:before,.card:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card{box-shadow:none;overflow:visible;background:white}
+  .mock,.callout,.expect,figure,.sec-head{break-inside:avoid}
+  .wrap{padding:0}
+}
 
-/* Due strade */
-.t-rose{--g:linear-gradient(135deg,#ec4899,#8b5cf6)}
-.t-lime{--g:linear-gradient(135deg,#65a30d,#10b981)}
+/* Scelta del percorso */
+.t-rose{--g:linear-gradient(135deg,#cf2479,#703bd4)}
+.t-lime{--g:linear-gradient(135deg,#427b08,#007353)}
 .tag.sa{background:#ecfccb;color:#3f6212;border-color:#d9f99d}
 .tag.sb{background:#ede9fe;color:#5b21b6;border-color:#ddd6fe}
 @media (prefers-color-scheme:dark){.tag.sa{background:#1a2e05;color:#bef264;border-color:#365314}.tag.sb{background:#2e1065;color:#c4b5fd;border-color:#4c1d95}}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
 @media (max-width:560px){.paths{grid-template-columns:1fr}}
-.path{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--text);text-decoration:none;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent}
-.path .pl{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:900}
-.path>b{font-size:19px;line-height:1.25}
-.path .pd{color:var(--muted);font-size:15px}
-.path ul{list-style:none;margin:4px 0 6px;padding:0;font-size:15px}
-.path li{position:relative;padding:4px 0 4px 28px}
-.path li:before{position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:6px;color:#fff;font-size:12px;font-weight:900;line-height:20px;text-align:center}
-.path li.y:before{content:"✓";background:#10b981}
-.path li.n:before{content:"✗";background:#ef4444}
-.path li.i:before{content:"i";background:#3b82f6}
-.path .go{margin-top:auto;align-self:flex-start;padding:8px 14px;border-radius:999px;color:#fff;font-size:15px;font-weight:800}
-.path.pa .pl,.path.pa .go{background:linear-gradient(135deg,#65a30d,#10b981)}
-.path.pb .pl,.path.pb .go{background:linear-gradient(135deg,#3b82f6,#8b5cf6)}
-.card h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0 4px;font-size:19px;line-height:1.3}
-.card h3 .mt{flex:none;width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--g);color:#fff;font-size:15px;font-weight:900}
-.faq.pick{border:2px solid var(--info-bd);background:var(--info-bg)}
+.path{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--text);text-decoration:none;box-shadow:0 4px 12px rgba(16,24,40,.06)}
+.path:after{content:"›";font-size:26px;margin-left:auto;color:var(--muted)}
+.path .pl{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--g);font-size:20px;font-weight:900}
+.path b{display:block;font-size:19px;line-height:1.25;margin:4px 0}
+.path .pd{display:block;color:var(--muted);font-size:15px;line-height:1.4}
+.path.pa{background:var(--ok-bg);border-color:var(--ok-bd)}
+.path.pc{grid-column:1/-1;background:var(--info-bg);border-color:var(--info-bd)}
+.path.pc b{font-size:17px}
 
 /* Altre schermate di Windows 7 */
 .paper{background:#fff}
 .sys7 .mp .lk{margin-top:8px}
-.sys7 .lk.dim{opacity:.5}
+.sys7 .lk.dim{color:#52647a}
 .fold.y{background:linear-gradient(#fde68a,#f5b942)}
 .fold.y:before{background:#f5b942}
-.tbl7{margin:4px 0;border:1px solid #c9d3df;background:#fff;color:#111;font-size:11.5px}
+.tbl7{margin:4px 0;border:1px solid #c9d3df;background:#fff;color:#111;font-size:13px}
 .tbl7 .th,.tbl7 .tr{display:grid;grid-template-columns:1fr .9fr 1.1fr;gap:6px;padding:6px 8px}
 .tbl7 .th{background:#eef3f9;border-bottom:1px solid #c9d3df;color:#4b5563;font-weight:700}
 .tbl7 .tr.sel{background:#cce8ff;box-shadow:inset 0 0 0 1px #99d1ff;font-weight:700}
 .lst7{display:flex;gap:8px;align-items:flex-start}
-.lst7 .box7{flex:1;min-width:0;min-height:92px;border:1px solid #9aaabd;background:#fff;color:#111;font-size:12px}
+.lst7 .box7{flex:1;min-width:0;min-height:76px;border:1px solid #9aaabd;background:#fff;color:#111;font-size:13px}
 .lst7 .box7 div{display:flex;align-items:center;gap:7px;padding:5px 7px;border-bottom:1px solid #f0f0f0}
-.lst7 .col{flex:0 0 116px;display:flex;flex-direction:column;gap:5px}
+.lst7 .col{flex:0 0 136px;display:flex;flex-direction:column;gap:6px}
 .lst7 .col .btn{text-align:center}
-@media (max-width:430px){.lst7{flex-direction:column;align-items:stretch}.lst7 .col{flex-direction:row;flex-wrap:wrap;flex-basis:auto}}
+@media (max-width:480px){.lst7{flex-direction:column;align-items:stretch}.lst7 .col{flex-direction:row;flex-wrap:wrap;flex-basis:auto}}
 .box7 .fold,.exp7 .fold{margin-top:0}
 .frow{display:flex;gap:6px;align-items:flex-end;margin:0 0 8px}
-.frow.in{margin-left:36px}
 .frow .fld{flex:1;min-width:0;margin:0}
 .frow>.btn{flex:none}
-.fld.txt span{display:block;white-space:normal;word-break:break-all;line-height:1.35}
+.fld.txt span{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 .fld.txt span:after{content:none}
 .mb7{display:flex;gap:2px;padding:3px 6px;background:#f5f7fa;border-bottom:1px solid #d5dde7;color:#111;font-size:12px}
 .mb7 span{padding:2px 8px;border-radius:3px}
 .mb7 .on{background:#cce8ff;box-shadow:inset 0 0 0 1px #99d1ff}
-.dd7{width:170px;margin:0 0 12px 36px;padding:2px;background:#f7f7f7;border:1px solid #979797;box-shadow:3px 4px 10px rgba(0,0,0,.25);color:#111;font-size:12px}
+.dd7{width:200px;max-width:84%;margin:0 0 12px 12%;padding:2px;background:#f7f7f7;border:1px solid #979797;box-shadow:3px 4px 10px rgba(0,0,0,.25);color:#111;font-size:13px}
 .dd7 div{padding:4px 10px 4px 22px}
 .dd7 .hl{background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b;font-weight:700}
 .dd7 hr{border:0;border-top:1px solid #d4d4d4;margin:2px 0}
-.exp7{background:#fff;color:#111;font-size:12px}
+.exp7{background:#fff;color:#111;font-size:13px}
 .exp7 .addr{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 8px;background:#f3f6fa;border-bottom:1px solid #d5dde7;color:#4b5563}
 .exp7 .addr span{padding:2px 6px;border:1px solid #c9d3df;border-radius:3px;background:#fff;color:#111}
 .exp7 .addr .on{background:#fff6bf;border-color:#f59e0b;font-weight:700}
-.exp7 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
+.exp7 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:6px;padding:10px}
 .exp7 .grid.one{grid-template-columns:1fr}
-@media (max-width:430px){.exp7 .grid{grid-template-columns:1fr 1fr}.exp7 .grid.one{grid-template-columns:1fr}}
 .exp7 .it{display:flex;align-items:center;gap:7px;min-width:0;padding:6px;border-radius:4px}
-.exp7 .it span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .exp7 .it.hl{background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b;font-weight:700}
 .exp7 .r{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #f0f0f0}
-.exp7 .r small{margin-left:auto;color:#6b7280;white-space:nowrap}
+.exp7 .r small{margin-left:auto;color:#475569;white-space:nowrap}
 .exp7 .r.hl{background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b;font-weight:700}
 .drv{flex:none;width:22px;height:15px;border-radius:3px;background:linear-gradient(#f3f4f6,#9ca3af);box-shadow:inset 0 -3px 0 #6b7280}
 .vhd{flex:none;width:15px;height:19px;border-radius:2px;background:linear-gradient(#f3f4f6,#9ca3af);box-shadow:inset 0 -4px 0 #4b5563}
-.vb{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:6px 10px;background:#f3f6fa;border-bottom:1px solid #d5dde7;color:#374151;font-size:12px}
+.vb{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;padding:6px 10px;background:#f3f6fa;border-bottom:1px solid #d5dde7;color:#374151;font-size:13px}
 .vb span{padding:2px 8px;border:1px solid #9aaabd;border-radius:3px;background:#fff}
 .vb span.hl{background:#fff6bf;border-color:#f59e0b;font-weight:700}
-.cp7{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:10px;background:#fff;color:#1d5fb0;font-size:12px}
-@media (max-width:430px){.cp7{grid-template-columns:1fr 1fr}}
+.cp7{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:4px;padding:10px;background:#fff;color:#1d5fb0;font-size:13px}
 .cp7 div{display:flex;align-items:flex-start;gap:6px;min-width:0;padding:5px;border-radius:4px;line-height:1.25}
 .cp7 i{flex:none;width:18px;height:18px;border-radius:4px;background:#e0ecf8;font-style:normal;font-size:11px;line-height:18px;text-align:center}
 .cp7 .hl{background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b;color:#111;font-weight:700}
-.cp7 .dim{opacity:.55}
+.cp7 .dim{color:#52647a}
 .big7{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;padding:10px;border-radius:6px;color:#1d5fb0;font-size:13px;line-height:1.35}
 .big7:before{content:"➜";flex:none;color:#16a34a;font-size:16px;font-weight:900;line-height:1.1}
 .big7.hl{background:#fff6bf;box-shadow:inset 0 0 0 2px #f59e0b;color:#111;font-weight:700}
-.big7.dim{opacity:.55}
-.big7 small{display:block;color:#6b7280;font-weight:400}
+.big7.dim{color:#52647a}
+.big7 small{display:block;color:#52647a;font-weight:400}
+@media (max-width:480px){
+  .wrap{padding:0 10px 12px}
+  .card{padding:18px 14px 14px;margin:8px 0 14px}
+  .sec-icon{width:42px;height:42px;font-size:21px}
+  h2{font-size:21px}
+  .sec-head{gap:10px}
+  .paths{gap:9px;margin-top:12px}
+  .path{padding:11px;gap:10px}
+  .path .pl{width:35px;height:35px}
+  .path b{font-size:17px}
+  .pager a{padding:10px 14px}
+  .callout{padding:12px;gap:8px}
+  .sys7 .lp{display:none}
+  .steps>li{padding-left:38px}
+  .steps>li:before{height:28px;width:28px;line-height:28px;top:0}
+  .steps>li:after{left:13px;top:32px}
+  .steps>li>figure{margin-left:-38px;position:relative;z-index:1}
+  .frow{flex-wrap:wrap;align-items:center}
+  .frow .fld{flex-basis:100%}
+  .toc{gap:5px;padding:6px}
+  .toc a{font-size:13px;padding:5px 8px 5px 6px;gap:4px}
+  .hero{padding:18px 14px 35px}
+  .illus{max-width:306px;margin-top:8px}
+  .lead{font-size:16px}
+  .badge{margin-top:8px;font-size:13px}
+  .wave{height:25px}
+}
+@media (max-width:355px){
+  .toc i{display:none}
+  .toc a{padding:6px 12px}
+  .pager a{font-size:16px;padding:9px 13px}
+  .sec-sub .tag{display:table;margin:0 0 3px}
+  .tbl7 .th,.tbl7 .tr{padding:6px;font-size:12px;gap:4px}
+}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
-  <span class="kicker">Guida passo-passo</span>
   <h1>Da macchina virtuale a <span>PC reale</span></h1>
-  <p class="lead">Come portare su un PC vero il backup di <b>Windows 7</b> creato sul Mac con <b>Parallels</b>: solo i dati, oppure tutto, programmi compresi.</p>
+  <p class="lead">Hai già il backup di <b>Windows 7</b> fatto sul Mac con <b>Parallels</b>? Per recuperare i file, parti dal PC.</p>
   <svg class="illus" viewBox="0 0 360 112" role="img" aria-label="Dal Mac con la macchina virtuale, al disco di backup, al PC reale">
     <defs><linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs>
     <rect x="22" y="14" width="76" height="52" rx="6" fill="url(#scr)" stroke="#fff" stroke-width="2.5"/>
     <path d="M10 72h100l-7 9H17z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
     <rect x="33" y="24" width="54" height="32" rx="4" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="60" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="-apple-system,Segoe UI,Roboto,sans-serif">VM</text>
+    <text x="60" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="-apple-system,Segoe UI,Roboto,sans-serif">Win 7</text>
     <path class="flow" d="M118 46h22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5"/>
     <path d="M140 40l8 6-8 6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="156" y="20" width="50" height="54" rx="9" fill="url(#scr)" stroke="#fff" stroke-width="2.5"/>
@@ -443,86 +427,129 @@ dd{margin:3px 0 0;color:var(--muted)}
     <circle cx="300" cy="42" r="15" fill="#22c55e"/>
     <path d="M293 42l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">
-      <text x="60" y="103">Mac + VM</text><text x="181" y="103">Disco backup</text><text x="300" y="103">PC reale</text>
+      <text x="60" y="103">Mac con Parallels</text><text x="181" y="103">Disco di backup</text><text x="300" y="103">PC Windows 7</text>
     </g>
   </svg>
-  <div class="badges">
-    <span class="badge">⏱️ Da 30 minuti a 3 ore</span>
-    <span class="badge">🧩 Difficoltà media</span>
-    <span class="badge">📱 Seguila dal telefono</span>
-    <span class="badge">✅ Verificata con Parallels 26</span>
-  </div>
+  <span class="badge">📱 Leggi sul telefono, fai clic sul PC</span>
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C240 95 480 5 720 40s480 45 720 5V90H0z"/></svg>
 </header>
 
 <nav class="nav" aria-label="Sezioni della guida">
   <div class="toc">
-    <a href="#strade"><i class="t-rose">🧭</i>Due strade</a>
-    <a href="#stradaA"><i class="t-lime">A</i>Solo dati</a>
-    <a href="#verifica"><i class="t-indigo">✓</i>Verifica</a>
-    <a href="#serve"><i class="t-teal">🧰</i>Cosa serve</a>
-    <a href="#passo0"><i class="t-violet">0</i>Sul Mac</a>
-    <a href="#passo1"><i class="t-amber">1</i>BIOS</a>
-    <a href="#passo2"><i class="t-blue">2</i>Ripristino</a>
-    <a href="#passo3"><i class="t-green">3</i>Primo avvio</a>
-    <a href="#problemi"><i class="t-red">!</i>Problemi</a>
-    <a href="#pianob"><i class="t-cyan">B</i>Piano B</a>
+    <a href="#top"><i class="t-rose" aria-hidden="true">⌂</i>Inizio</a>
+    <a href="#problemi"><i class="t-red" aria-hidden="true">?</i>Aiuto</a>
+    <a href="#glossario"><i class="t-cyan" aria-hidden="true">i</i>Parole utili</a>
   </div>
 </nav>
 
 <main class="wrap">
-  <div class="callout info big">
-    <div class="ico">💡</div>
-    <div><b>Ci sono due strade.</b> Puoi copiare sul PC solo i dati (strada A), oppure farlo diventare una copia esatta della macchina virtuale, programmi compresi (strada B). Scegli qui sotto.</div>
-  </div>
-
   <section class="card t-rose" id="strade">
     <div class="sec-head">
-      <div class="sec-icon">🧭</div>
-      <div><h2>Scegli la strada</h2><p class="sec-sub">Dipende da cosa ti serve sul PC</p></div>
+      <div class="sec-icon" aria-hidden="true">🧭</div>
+      <h2>Che cosa vuoi recuperare?</h2>
     </div>
     <div class="paths">
-      <a class="path pa" href="#stradaA">
-        <span class="pl">A</span>
-        <b>Copia solo i dati</b>
-        <span class="pd">Documenti, foto, Desktop… dal backup al Windows 7 che il PC ha già.</span>
-        <ul>
-          <li class="y">Niente chiavetta, niente BIOS</li>
-          <li class="y">Sul PC non si cancella nulla</li>
-          <li class="y">Nessun rischio di «schermata blu»</li>
-          <li class="n">I programmi vanno reinstallati</li>
-        </ul>
-        <span class="go">Vai alla strada A ›</span>
+      <a class="path pa t-lime" href="#stradaA">
+        <span class="pl" aria-hidden="true">A</span>
+        <span><span class="tag sa">Consigliato</span>
+          <b>Documenti e foto</b>
+          <span class="pd">Prova con un file. Tieni il Windows che hai sul PC.</span>
+        </span>
       </a>
-      <a class="path pb" href="#serve">
-        <span class="pl">B</span>
-        <b>Ripristino completo</b>
-        <span class="pd">Il PC diventa una copia esatta della macchina virtuale.</span>
-        <ul>
-          <li class="y">Anche programmi e impostazioni</li>
-          <li class="n">Il disco del PC viene cancellato</li>
-          <li class="n">Più passaggi (Passi 0–3)</li>
-          <li class="i">Se il PC ha già Windows 7, la chiavetta di solito non serve</li>
-        </ul>
-        <span class="go">Vai alla strada B ›</span>
+      <a class="path pb t-violet" href="#verifica">
+        <span class="pl" aria-hidden="true">B</span>
+        <span><span class="tag sb">Con assistenza</span>
+          <b>Anche i programmi</b>
+          <span class="pd">Sostituisce Windows e può cancellare i dati del PC.</span>
+        </span>
+      </a>
+      <a class="path pc t-blue" href="#consiglio">
+        <span class="pl" aria-hidden="true">?</span>
+        <b>Non so quale scegliere</b>
       </a>
     </div>
-    <p class="hint">Non sai quale scegliere? Se ti servono i programmi della macchina virtuale e non hai più i loro dischi o file di installazione, scegli la B. Altrimenti la A è più semplice e più sicura.</p>
+    <p class="hint">Le schermate sono esempi. I pulsanti della guida non modificano il computer.</p>
+    <noscript><p class="hint">In questa anteprima usa due dita per allargare le immagini.</p></noscript>
+  </section>
+
+  <section class="card t-blue" id="consiglio">
+    <div class="sec-head">
+      <div class="sec-icon" aria-hidden="true">?</div>
+      <h2>Che cosa vorresti fare sul PC?</h2>
+    </div>
+    <div class="options">
+      <a href="#stradaA">Aprire una vecchia foto o un documento<small>Inizia dalla prova con un file. Non serve reinstallare Windows.</small></a>
+      <a href="#stradaA">Usare i miei documenti in un programma<small>Se il programma è già sul PC o puoi reinstallarlo, basta recuperare i file.</small></a>
+      <a href="#verifica">Ritrovare un programma che non posso reinstallare<small>Valuta con un tecnico il ripristino completo. Non iniziarlo da solo.</small></a>
+    </div>
+    <p>Hai ancora dubbi? <b>Prova prima con un solo file.</b> Potrai decidere dopo se serve altro.</p>
+    <div class="pager"><a class="back" href="#strade">Indietro</a><a class="next" href="#stradaA">Prova con un file</a></div>
   </section>
 
   <section class="card t-lime" id="stradaA">
     <div class="sec-head">
-      <div class="sec-icon">A</div>
-      <div><h2>Strada A: copia solo i dati</h2><p class="sec-sub"><span class="tag sa">Strada A</span><span class="tag alt">Sul PC</span>15–60 minuti</p></div>
+      <div class="sec-icon">1</div>
+      <div><h2>Prepara una cartella vuota</h2><p class="sec-sub"><span class="tag sa">Solo file</span> Passo 1 di 7 · Sul PC</p></div>
     </div>
-    <p>Per un PC che ha <b>già Windows 7</b>. Usi il backup che hai già fatto sul Mac: sul PC non si cancella nulla e non serve la chiavetta. I <b>programmi</b> invece non si copiano: vanno reinstallati sul PC con i loro dischi o file di installazione.</p>
-    <p class="hint">Le schermate qui sotto sono ricostruzioni: le scritte reali possono essere leggermente diverse.</p>
-    <p>Accendi il PC e collega il <b>disco del backup</b>. Se si apre una finestra che chiede cosa fare con il disco, chiudila. Poi scegli uno dei due metodi.</p>
+    <p>Accendi il PC con Windows 7. Ti serve solo il disco con il backup già fatto. <b>Non devi rifare il backup.</b> Per questa prova non servono il Mac o una chiavetta di avvio.</p>
+    <p>Fai clic con il <b>tasto destro</b> in un punto vuoto del Desktop, lo sfondo con le icone. Scegli <span class="ui">Nuovo</span> e poi <span class="ui">Cartella</span>. Lascia il nome proposto e fai clic fuori dalla cartella.</p>
+    <figure>
+      <div class="mock desk7" role="img" aria-label="Sul Desktop del PC scegli Nuovo e poi Cartella.">
+        <div class="ctx"><div>Visualizza</div><div>Aggiorna</div><hr><div class="hl">Nuovo ›</div><div>Personalizza</div></div>
+        <div class="ctx"><div class="hl">📁 Cartella</div><div>Collegamento</div></div>
+      </div>
+    </figure>
+    <p class="expect"><b>Cosa dovresti vedere</b>Una cartella vuota sul Desktop del PC, per esempio «Nuova cartella». Ricorda il suo nome.</p>
+    <div class="pager"><a class="back" href="#strade">Indietro</a><a class="next" href="#disco">Avanti</a></div>
+  </section>
 
-    <h3 id="a-m1"><span class="mt">1</span>I file salvati nel backup <span class="tag">Consigliato</span></h3>
-    <p class="hint">Oltre all'immagine, la procedura guidata di Windows salva le cartelle personali: Documenti, Immagini, Desktop e simili.</p>
-    <ol class="steps">
-      <li>Clicca <span class="ui">Start</span> › <span class="ui">Pannello di controllo</span> › <span class="ui">Backup del computer</span> (sotto «Sistema e sicurezza»). In basso, nella parte «Ripristino», clicca <span class="ui">Seleziona un altro backup da cui ripristinare i file</span>.
+  <section class="card t-lime" id="disco">
+    <div class="sec-head">
+      <div class="sec-icon">2</div>
+      <div><h2>Collega il disco di backup</h2><p class="sec-sub"><span class="tag sa">Solo file</span> Passo 2 di 7 · Sul PC</p></div>
+    </div>
+    <p>Collega al PC il disco esterno su cui hai salvato il backup. Se si apre «AutoPlay», chiudilo.</p>
+    <div class="callout danger"><div class="ico" aria-hidden="true">⚠️</div><div><strong>Se ti chiede di formattare, inizializzare o riparare il disco, premi Annulla.</strong>Fermati e chiedi aiuto. Quel disco contiene il tuo backup.</div></div>
+    <p>Fai clic su <span class="ui">Start</span>, il pulsante rotondo in basso a sinistra, poi su <span class="ui">Computer</span>.</p>
+    <figure>
+      <div class="mock" role="img" aria-label="In Computer vedi il disco del PC e il disco esterno appena collegato.">
+        <div class="tb"><span>Computer</span><i>✕</i></div>
+        <div class="exp7"><div class="grid one">
+          <div class="it"><span class="drv"></span><span>Disco locale (C:)</span></div>
+          <div class="it hl"><span class="drv"></span><span>Disco del backup (E:)</span></div>
+        </div></div>
+      </div>
+      <figcaption>E: è un esempio. Il tuo disco può avere un nome e una lettera diversi.</figcaption>
+    </figure>
+    <p class="expect"><b>Cosa dovresti vedere</b>Un disco in più. Non serve aprirlo né spostare le cartelle al suo interno.</p>
+    <p><a href="#manca">Non vedo il disco</a></p>
+    <div class="pager"><a class="back" href="#stradaA">Indietro</a><a class="next" href="#a-m1">Avanti</a></div>
+  </section>
+
+  <section class="card t-lime" id="a-m1">
+    <div class="sec-head">
+      <div class="sec-icon">3</div>
+      <div><h2>Apri «Backup e ripristino»</h2><p class="sec-sub"><span class="tag sa">Solo file</span> Passo 3 di 7 · Sul PC</p></div>
+    </div>
+    <p>Apri <span class="ui">Start</span> › <span class="ui">Pannello di controllo</span>. In alto a destra, accanto a «Visualizza per», scegli <span class="ui">Icone grandi</span>.</p>
+    <p>Fai clic su <span class="ui">Backup e ripristino</span>, <b>non</b> su «Ripristino».</p>
+    <figure>
+      <div class="mock" role="img" aria-label="Pannello di controllo: Icone grandi, poi Backup e ripristino.">
+        <div class="tb"><span>Pannello di controllo</span><i>✕</i></div>
+        <div class="vb">Visualizza per: <span class="hl">Icone grandi ▾</span></div>
+        <div class="cp7"><div class="hl"><i>💾</i>Backup e ripristino</div><div class="dim"><i>🛡</i>Centro operativo</div><div class="dim"><i>↺</i>Ripristino</div><div class="dim"><i>💻</i>Sistema</div></div>
+      </div>
+    </figure>
+    <p class="expect"><b>Cosa dovresti vedere</b>La finestra «Backup e ripristino». Anche se indica che sul PC non c’è un backup configurato, puoi cercare quello del Mac.</p>
+    <div class="pager"><a class="back" href="#disco">Indietro</a><a class="next" href="#copia">Avanti</a></div>
+  </section>
+
+  <section class="card t-lime" id="copia">
+    <div class="sec-head">
+      <div class="sec-icon">4</div>
+      <div><h2>Trova il backup giusto</h2><p class="sec-sub"><span class="tag sa">Solo file</span> Passo 4 di 7 · Sul PC</p></div>
+    </div>
+    <p>In basso, nella parte «Ripristino», fai clic su <span class="ui">Seleziona un altro backup da cui ripristinare i file</span>.</p>
         <figure>
           <div class="mock" role="img" aria-label="Backup e ripristino: in basso, Seleziona un altro backup da cui ripristinare i file">
             <div class="tb"><span>Backup e ripristino</span><i>✕</i></div>
@@ -538,8 +565,7 @@ dd{margin:3px 0 0;color:var(--muted)}
             </div>
           </div>
         </figure>
-      </li>
-      <li>Scegli il backup con il <b>nome della macchina virtuale</b> › <span class="ui">Avanti</span>.
+    <p>Controlla il <b>nome del computer</b> che Windows usava in Parallels e la <b>data</b> del backup. Se corrispondono, seleziona quella riga e fai clic su <span class="ui">Avanti</span>. Se vedi più date, scegli quella da cui recuperare i file.</p>
         <figure>
           <div class="mock dlg" role="img" aria-label="Ripristina file: scegliere il backup con il nome della macchina virtuale">
             <div class="tb"><span>Ripristina file</span><i>✕</i></div>
@@ -547,15 +573,91 @@ dd{margin:3px 0 0;color:var(--muted)}
               <p class="h7">Selezionare il backup da cui ripristinare i file</p>
               <div class="tbl7">
                 <div class="th"><span>Periodo di backup</span><span>Computer</span><span>Percorso</span></div>
-                <div class="tr sel"><span>12/11/2026</span><span>NOME-VM</span><span>Disco del backup (E:)</span></div>
+                <div class="tr sel"><span>12/11/2026</span><span>PC-MARIO</span><span>Backup (E:)</span></div>
               </div>
               <div class="btns"><span class="btn pri">Avanti</span><span class="btn">Annulla</span></div>
             </div>
           </div>
-          <figcaption>«NOME-VM» è il nome che aveva Windows nella macchina virtuale; la data è quella del tuo backup.</figcaption>
+          <figcaption>«PC-MARIO» e la data sono esempi. Non scegliere una copia solo perché è la più recente.</figcaption>
         </figure>
-      </li>
-      <li>Clicca <span class="ui">Sfoglia cartelle</span>, scegli una cartella da recuperare (per esempio <b>Documenti</b>) › <span class="ui">Aggiungi cartella</span>. Ripeti per ogni cartella, poi <span class="ui">Avanti</span>.
+    <p class="expect"><b>Cosa dovresti vedere</b>Una finestra per scegliere i file o le cartelle da recuperare.</p>
+    <p><a href="#manca">Non trovo il backup o non riconosco il nome</a></p>
+    <div class="pager"><a class="back" href="#a-m1">Indietro</a><a class="next" href="#prova">Avanti</a></div>
+  </section>
+
+  <section class="card t-lime" id="prova">
+    <div class="sec-head">
+      <div class="sec-icon">5</div>
+      <div><h2>Scegli un solo file</h2><p class="sec-sub"><span class="tag sa">Solo file</span> Passo 5 di 7 · Sul PC</p></div>
+    </div>
+    <p>Premi <span class="ui">Sfoglia file</span>. Cerca una foto o un documento che riconosci, selezionalo e premi <span class="ui">Aggiungi file</span>. Se ricordi il nome, puoi usare anche «Cerca».</p>
+    <figure>
+      <div class="mock dlg" role="img" aria-label="Usa Sfoglia file. Nell’elenco deve comparire un solo file, per esempio Gita.jpg.">
+        <div class="tb"><span>Ripristina file</span><i>✕</i></div>
+        <div class="bd">
+          <p class="h7">File da ripristinare</p>
+          <div class="lst7">
+            <div class="box7"><div>🖼️ Gita.jpg</div></div>
+            <div class="col"><span class="btn">Cerca…</span><span class="btn hl">Sfoglia file</span><span class="btn">Sfoglia cartelle</span></div>
+          </div>
+          <div class="btns"><span class="btn pri">Avanti</span><span class="btn">Annulla</span></div>
+        </div>
+      </div>
+    </figure>
+    <p class="expect"><b>Cosa dovresti vedere</b>Solo il file di prova nell’elenco. Lascia vuota l’opzione per selezionare tutto e premi <b>Avanti</b> sul PC.</p>
+    <p><a href="#mac">Non trovo i miei documenti o le foto del Mac</a></p>
+    <div class="pager"><a class="back" href="#copia">Indietro</a><a class="next" href="#destinazione">Avanti</a></div>
+  </section>
+
+  <section class="card t-lime" id="destinazione">
+    <div class="sec-head">
+      <div class="sec-icon">6</div>
+      <div><h2>Salva la copia sul PC</h2><p class="sec-sub"><span class="tag sa">Solo file</span> Passo 6 di 7 · Sul PC</p></div>
+    </div>
+    <p>Scegli <span class="ui">Nel percorso seguente</span>, poi <span class="ui">Sfoglia…</span>. Apri il Desktop e scegli la cartella vuota del passo 1. Conferma con <span class="ui">OK</span>.</p>
+    <figure>
+      <div class="mock dlg" role="img" aria-label="Scegli Nel percorso seguente e la nuova cartella del Desktop. Evita il percorso originale.">
+        <div class="tb"><span>Ripristina file</span><i>✕</i></div>
+        <div class="bd">
+          <p class="h7">Dove ripristinare il file?</p>
+          <div class="opt dimmed"><span class="rd"></span><span>Nel percorso originale</span></div>
+          <div class="opt on"><span class="rd"></span><span>Nel percorso seguente:</span></div>
+          <div class="frow"><div class="fld txt"><span>…\Desktop\Nuova cartella</span></div><span class="btn hl">Sfoglia…</span></div>
+          <div class="btns"><span class="btn pri">Ripristina</span><span class="btn">Annulla</span></div>
+        </div>
+      </div>
+    </figure>
+    <p>Verifica che sia la cartella del <b>PC</b>, non il disco esterno. Premi <span class="ui">Ripristina</span>, attendi il completamento e scegli <span class="ui">Fine</span>.</p>
+    <div class="callout warn"><div><b>Windows chiede di sostituire un file?</b>Annulla e scegli una cartella davvero vuota.</div></div>
+    <p class="expect"><b>Cosa dovresti vedere</b>Un messaggio di ripristino completato senza errori. Ora controlla il risultato.</p>
+    <div class="pager"><a class="back" href="#prova">Indietro</a><a class="next" href="#apri">Avanti</a></div>
+  </section>
+
+  <section class="card t-lime" id="apri">
+    <div class="sec-head">
+      <div class="sec-icon">7</div>
+      <div><h2>Apri il file di prova</h2><p class="sec-sub"><span class="tag sa">Solo file</span> Passo 7 di 7 · Sul PC</p></div>
+    </div>
+    <p>Dal <b>Desktop del PC</b> apri la cartella del passo 1. Se trovi altre cartelle al suo interno, aprile fino a trovare il file. Fai doppio clic sulla foto o sul documento.</p>
+    <figure>
+      <div class="mock exp7" role="img" aria-label="Desktop, Nuova cartella: apri il file appena recuperato sul PC.">
+        <div class="addr"><span>Desktop</span>›<span class="on">Nuova cartella</span></div>
+        <div class="r hl">🖼️ Gita.jpg</div>
+      </div>
+    </figure>
+    <p class="expect"><b>Cosa dovresti vedere</b>La foto o il documento si apre e il contenuto è quello che ricordi.</p>
+    <div class="options">
+      <a href="#cartelle">Sì, ora recupero le altre cartelle ›</a>
+      <a href="#fine">Sì, mi bastava questo file ›</a>
+      <a href="#manca">No, manca o non si apre ›</a>
+    </div>
+    <div class="pager"><a class="back" href="#destinazione">Indietro</a></div>
+  </section>
+
+  <section class="card t-green" id="cartelle">
+    <div class="sec-head"><div class="sec-icon">A</div><h2>Recupera le altre cartelle</h2></div>
+    <p><b>Procedi solo se hai aperto il file di prova.</b> Crea un’altra cartella vuota sul Desktop. Riapri <span class="ui">Pannello di controllo</span> › <span class="ui">Backup e ripristino</span> › <span class="ui">Seleziona un altro backup da cui ripristinare i file</span>. Scegli lo stesso backup della prova e premi <span class="ui">Avanti</span>.</p>
+    <p>Questa volta premi <span class="ui">Sfoglia cartelle</span>. Scegli «Documenti», per esempio, e premi <span class="ui">Aggiungi cartella</span>. Ripeti per le cartelle che ti servono.</p>
         <figure>
           <div class="mock dlg" role="img" aria-label="Ripristina file: aggiungere le cartelle da recuperare con Sfoglia cartelle">
             <div class="tb"><span>Ripristina file</span><i>✕</i></div>
@@ -565,36 +667,90 @@ dd{margin:3px 0 0;color:var(--muted)}
                 <div class="box7"><div><span class="fold y"></span><span>Documenti</span></div><div><span class="fold y"></span><span>Desktop</span></div><div><span class="fold y"></span><span>Immagini</span></div></div>
                 <div class="col"><span class="btn">Cerca…</span><span class="btn">Sfoglia file</span><span class="btn hl">Sfoglia cartelle</span><span class="btn">Rimuovi</span></div>
               </div>
-              <div class="opt"><span class="cb"></span><span>Seleziona tutti i file di questo backup</span></div>
               <div class="btns"><span class="btn pri">Avanti</span><span class="btn">Annulla</span></div>
             </div>
           </div>
-          <figcaption>Ogni cartella scelta compare nell'elenco. Per prendere tutto, spunta «Seleziona tutti i file…».</figcaption>
+          <figcaption>Controlla che compaiano solo le cartelle che vuoi recuperare.</figcaption>
         </figure>
-      </li>
-      <li>Scegli <span class="ui">Nel percorso seguente</span>, premi <span class="ui">Sfoglia…</span> e indica dove mettere i file, per esempio una nuova cartella «Dati della VM» sul Desktop › <span class="ui">Ripristina</span>. Se compaiono altre caselle, lasciale come sono.
-        <figure>
-          <div class="mock dlg" role="img" aria-label="Ripristina file: Nel percorso seguente, scegliere una cartella e premere Ripristina">
-            <div class="tb"><span>Ripristina file</span><i>✕</i></div>
-            <div class="bd">
-              <p class="h7">Specificare il percorso in cui ripristinare i file</p>
-              <div class="opt dimmed"><span class="rd"></span><span>Nel percorso originale</span></div>
-              <div class="opt on"><span class="rd"></span><span>Nel percorso seguente:</span></div>
-              <div class="frow in"><div class="fld txt"><span>C:\Users\Mario\Desktop\Dati della VM</span></div><span class="btn">Sfoglia…</span></div>
-              <div class="btns"><span class="btn hl">Ripristina</span><span class="btn">Annulla</span></div>
-            </div>
-          </div>
-          <figcaption>Nella finestra di «Sfoglia…» puoi anche creare una nuova cartella.</figcaption>
-        </figure>
-      </li>
-      <li>Alla fine premi <span class="ui">Fine</span>: i file sono nella cartella che hai scelto.</li>
-    </ol>
-    <p class="hint">Se il backup non compare nell'elenco, probabilmente contiene solo l'immagine del sistema: usa il metodo 2.</p>
+    <p>Premi <span class="ui">Avanti</span> › <span class="ui">Nel percorso seguente</span> › <span class="ui">Sfoglia…</span>. Scegli la nuova cartella vuota del PC, poi <span class="ui">OK</span> › <span class="ui">Ripristina</span> › <span class="ui">Fine</span>. Non sostituire file esistenti.</p>
+    <p class="expect"><b>Cosa dovresti vedere</b>Le cartelle recuperate sul PC. Apri alcuni file importanti, inclusi quelli più recenti che ricordi di aver salvato prima del backup.</p>
+    <p><a href="#mac">Mancano Desktop, Documenti o Download?</a></p>
+    <div class="pager"><a class="back" href="#apri">Indietro</a><a class="next" href="#fine">Avanti</a></div>
+  </section>
 
-    <h3 id="a-m2"><span class="mt">2</span>Qualsiasi file, dall'immagine del sistema</h3>
-    <p class="hint">Per i file che non trovi con il metodo 1, per esempio i dati di un programma. Windows apre l'immagine della macchina virtuale come se fosse un disco in più.</p>
+  <section class="card t-green" id="fine">
+    <div class="sec-head"><div class="sec-icon">✓</div><h2>Concludi la copia</h2></div>
+    <p>Controlla che i file si aprano <b>dalla cartella del PC</b>. Se manca qualcosa, <a href="#manca">controlla dove cercare</a> prima di concludere.</p>
+    <p>Chiudi i file e le finestre del disco. Se hai aperto un disco virtuale, <a href="#scollega">scollegalo prima</a>.</p>
+    <p>Vicino all’orologio di Windows, fai clic sulla freccia ▲ se necessario. Scegli <span class="ui">Rimozione sicura dell’hardware</span> › <span class="ui">Espelli</span> con il nome del disco di backup.</p>
+    <figure>
+      <div class="mock" role="img" aria-label="Vicino all’orologio, seleziona Espelli e il nome del disco esterno.">
+        <div class="tray">
+          <div class="pop"><div class="dis">Apri Dispositivi e stampanti</div><div class="hl">Espelli disco del backup</div></div>
+          <div class="bar"><span>▲</span><span class="usb">🔌</span><span class="clk">10:30</span></div>
+        </div>
+      </div>
+    </figure>
+    <p class="expect"><b>Cosa dovresti vedere</b>Windows indica che puoi rimuovere il disco. Solo allora stacca il cavo. Se è ancora in uso, non forzare la rimozione.</p>
+    <p><b>Conserva il backup e il Windows sul Mac.</b> La copia dei file non installa programmi. Se ne manca uno, valuta la reinstallazione con chi ti aiuta.</p>
+    <div class="pager"><a class="back" href="#apri">Rivedi la prova</a><a class="next" href="#top">Fine</a></div>
+  </section>
+
+  <section class="card t-blue" id="manca">
+    <div class="sec-head"><div class="sec-icon">?</div><h2>Che cosa manca?</h2></div>
+    <div class="callout danger"><div><strong>Non formattare e non inizializzare il disco.</strong>Se Windows te lo propone, premi Annulla e chiedi aiuto. Non usare il ripristino completo per cercare un file.</div></div>
+    <h3>Non vedo il disco</h3>
+    <p>Controlla cavo, alimentazione e collegamento. Aspetta un momento e riapri <span class="ui">Start</span> › <span class="ui">Computer</span>. Se il disco non appare o segnala errori, fermati.</p>
+    <h3>Vedo il disco, ma non il backup</h3>
+    <p>Controlla di aver scelto <a href="#copia">«Seleziona un altro backup»</a>. Chiedi a chi ha creato la copia il nome del computer e la data. Un elenco vuoto non dimostra che i file siano persi.</p>
+    <h3>Il file non si apre</h3>
+    <p>Prova con una foto che conosci. Potrebbe mancare il programma adatto. Se Windows chiede autorizzazioni permanenti, una chiave di cifratura o una riparazione, annulla e chiedi assistenza.</p>
+    <div class="options">
+      <a href="#mac">Mancano i file che vedevo sul Mac<small>Controlla le cartelle condivise, senza cambiare impostazioni.</small></a>
+      <a href="#a-m2">Vedo «WindowsImageBackup», ma non i file<small>Con assistenza: apri l’immagine solo in lettura.</small></a>
+    </div>
+    <div class="pager"><a class="back" href="#disco">Controlla il disco</a><a class="next" href="#copia">Riprova</a></div>
+  </section>
+
+  <section class="card t-violet" id="mac">
+    <div class="sec-head">
+      <div class="sec-icon" aria-hidden="true">📁</div>
+      <div><h2>Controlla le cartelle del Mac</h2><p class="sec-sub"><span class="tag alt">Facoltativo</span> Per chi ha il Mac</p></div>
+    </div>
+    <p>Parallels può mostrare in Windows file che in realtà sono sul Mac. Questi file <b>potrebbero non essere nel backup di Windows</b>, neppure nell’immagine completa.</p>
     <ol class="steps">
-      <li>Clicca <span class="ui">Start</span>, poi con il tasto destro su <span class="ui">Computer</span> › <span class="ui">Gestione</span>. A sinistra clicca <span class="ui">Gestione disco</span>, poi in alto il menu <span class="ui">Azione</span> › <span class="ui">Collega VHD</span>.
+      <li>In Parallels apri la configurazione di Windows con l’icona a ingranaggio o con <span class="ui">Azioni</span> › <span class="ui">Configura</span>.</li>
+      <li>Apri <span class="ui">Opzioni</span> › <span class="ui">Condivisione</span> › <span class="ui">Condividi Mac</span>. Guarda quali cartelle sono condivise. <b>Non cambiare le spunte.</b></li>
+    </ol>
+    <figure>
+      <div class="mock fnd" role="img" aria-label="Esempio di Parallels: in Opzioni e Condivisione controlla le cartelle del Mac visibili in Windows.">
+        <div class="tbm"><span class="lights"><i></i><i></i><i></i></span>Configurazione di Windows</div>
+        <div class="crumb"><span class="on">Opzioni</span> › <span class="on">Condivisione</span> › <span>Condividi Mac</span></div>
+        <div class="ls">
+          <div class="r hl">Cartelle utente condivise</div>
+          <div class="r"><span class="fold"></span>Scrivania / Desktop</div>
+          <div class="r"><span class="fold"></span>Documenti</div>
+          <div class="r"><span class="fold"></span>Download</div>
+        </div>
+      </div>
+      <figcaption>I nomi e le cartelle disponibili dipendono dalla versione di Parallels.</figcaption>
+    </figure>
+    <p>Nel <span class="ui">Finder</span> del Mac cerca anche in Scrivania, Documenti, Immagini e Download. Se trovi i file, <b>copiali</b> su un altro disco leggibile dal PC. Non spostarli e non usare il disco con l’unico backup.</p>
+    <p>Espelli il secondo disco dal Finder e collegalo al PC. Aprilo in <span class="ui">Computer</span>. Fai clic con il tasto destro su un file › <span class="ui">Copia</span>. In una cartella vuota del PC fai clic con il tasto destro › <span class="ui">Incolla</span>.</p>
+    <p class="expect"><b>Cosa dovresti vedere</b>Il file si apre dalla nuova cartella sul PC. Se non hai il Mac, chiedi questa verifica a chi ha fatto il backup.</p>
+    <div class="pager"><a class="back" href="#manca">Indietro</a><a class="next" href="#apri">Controlla i file</a></div>
+    <p class="hint">Se stai seguendo il percorso assistito, <a href="#verifica">torna ai controlli del ripristino completo</a>.</p>
+  </section>
+
+  <section class="card t-amber" id="a-m2">
+    <div class="sec-head">
+      <div class="sec-icon">1</div>
+      <div><h2>Leggi i file dell’immagine</h2><p class="sec-sub"><span class="tag sb">Con assistenza</span> Solo file · 1 di 3</p></div>
+    </div>
+    <p>Se il <a href="#a-m1">recupero normale</a> non mostra i file, puoi consultare un disco virtuale (VHD) dell’immagine, senza sostituire Windows. Se possibile, lavora su una copia separata del backup.</p>
+    <div class="callout danger"><div><strong>Proteggi l’originale.</strong>Se Windows chiede di inizializzare, formattare, riparare o cambiare i permessi, premi Annulla e fermati.</div></div>
+    <ol class="steps">
+      <li>Apri <span class="ui">Start</span>, poi tasto destro su <span class="ui">Computer</span> › <span class="ui">Gestione</span>. Scegli <span class="ui">Gestione disco</span> › <span class="ui">Azione</span> › <span class="ui">Collega VHD</span> (o «Collega disco rigido virtuale»). Non scegliere «Crea».
         <figure>
           <div class="mock paper" role="img" aria-label="Gestione computer: menu Azione, poi Collega VHD">
             <div class="tb"><span>Gestione computer</span><i>✕</i></div>
@@ -603,33 +759,43 @@ dd{margin:3px 0 0;color:var(--muted)}
           </div>
         </figure>
       </li>
-      <li>Premi <span class="ui">Sfoglia…</span> e apri, sul disco del backup: <b>WindowsImageBackup</b> › nome della macchina virtuale › la cartella <b>Backup</b> con la data. Scegli il file <b>.vhd più grande</b> › <span class="ui">Apri</span>.
+      <li>Premi <span class="ui">Sfoglia…</span>. Sul disco di backup cerca <b>WindowsImageBackup</b> › nome del computer › <b>Backup</b> con la data desiderata. Seleziona il file <b>.vhd</b> del volume che contiene i dati, poi <span class="ui">Apri</span>.
         <figure>
-          <div class="mock" role="img" aria-label="Nella cartella del backup scegliere il file .vhd più grande">
+          <div class="mock" role="img" aria-label="Esempio: la cartella con nome e data può contenere più file VHD.">
             <div class="tb"><span>Sfoglia file del disco rigido virtuale</span><i>✕</i></div>
             <div class="exp7">
-              <div class="addr"><span>Disco del backup (E:)</span>›<span>WindowsImageBackup</span>›<span>NOME-VM</span>›<span class="on">Backup 2026-11-12…</span></div>
+              <div class="addr"><span>Disco del backup (E:)</span>›<span>WindowsImageBackup</span>›<span>PC-MARIO</span>›<span class="on">Backup 2026-11-12…</span></div>
               <div class="r"><span class="vhd"></span><span>3a5f1c…e2.vhd</span><small>100 MB</small></div>
-              <div class="r hl"><span class="vhd"></span><span>9c0b47…7d.vhd</span><small>38 GB</small></div>
+              <div class="r"><span class="vhd"></span><span>9c0b47…7d.vhd</span><small>38 GB</small></div>
             </div>
           </div>
-          <figcaption>I file .vhd hanno nomi lunghi e strani: scegli il più grande, che è il disco C: della macchina virtuale.</figcaption>
+          <figcaption>Possono esserci più volumi. La dimensione da sola non identifica il disco dei documenti.</figcaption>
         </figure>
       </li>
-      <li>Lascia <b>senza spunta</b> «Sola lettura», altrimenti Windows non ti farà aprire le cartelle personali › <span class="ui">OK</span>. Windows cambierà solo i permessi delle cartelle che apri: il backup resta utilizzabile.
+      <li><b>Spunta «Sola lettura» prima di premere OK.</b> Se l’opzione non è disponibile, annulla. Non collegare mai l’immagine originale in scrittura.
         <figure>
-          <div class="mock dlg" role="img" aria-label="Collega disco rigido virtuale: percorso del file .vhd, Sola lettura senza spunta, OK">
+          <div class="mock dlg" role="img" aria-label="Collega disco rigido virtuale: Sola lettura deve essere selezionata prima di premere OK.">
             <div class="tb"><span>Collega disco rigido virtuale</span><i>✕</i></div>
             <div class="bd">
               <p class="sub7">Specificare il percorso del disco rigido virtuale nel computer.</p>
-              <div class="frow"><div class="fld txt">Percorso:<span>E:\WindowsImageBackup\NOME-VM\Backup 2026-11-12…\9c0b47…7d.vhd</span></div><span class="btn">Sfoglia…</span></div>
-              <div class="opt"><span class="cb"></span><span>Sola lettura</span><span class="pill ko">✗ Non spuntare</span></div>
-              <div class="btns"><span class="btn hl">OK</span><span class="btn">Annulla</span></div>
+              <div class="frow"><div class="fld txt">Percorso:<span>…\Backup 2026-11-12…\9c0b47…7d.vhd</span></div><span class="btn">Sfoglia…</span></div>
+              <div class="opt on"><span class="cb">✓</span><b>Sola lettura</b></div>
+              <div class="btns"><span class="btn pri">OK</span><span class="btn">Annulla</span></div>
             </div>
           </div>
         </figure>
       </li>
-      <li>Apri <span class="ui">Start</span> › <span class="ui">Computer</span>: c'è un <b>disco in più</b> (per esempio F:). Aprilo, poi <b>Utenti</b> › il nome che usavi nella macchina virtuale.
+    </ol>
+    <p class="expect"><b>Cosa dovresti vedere</b>Un nuovo disco virtuale in Gestione disco. Annota il numero e la lettera per riconoscerlo e scollegarlo alla fine.</p>
+    <div class="pager"><a class="back" href="#manca">Indietro</a><a class="next" href="#vhd-file">Avanti</a></div>
+  </section>
+
+  <section class="card t-amber" id="vhd-file">
+    <div class="sec-head">
+      <div class="sec-icon">2</div>
+      <div><h2>Copia, non spostare</h2><p class="sec-sub"><span class="tag sb">Con assistenza</span> Solo file · 2 di 3</p></div>
+    </div>
+    <p>In <span class="ui">Start</span> › <span class="ui">Computer</span> apri il <b>nuovo disco in sola lettura</b>. Cerca <span class="ui">Utenti</span> › il nome usato in Windows sul Mac. Se non trovi il disco o la cartella, non apportare modifiche.</p>
         <figure>
           <div class="mock" role="img" aria-label="Computer: il nuovo disco F è l'immagine della macchina virtuale; dentro, Utenti e il nome dell'utente">
             <div class="tb"><span>Esplora risorse</span><i>✕</i></div>
@@ -642,141 +808,100 @@ dd{margin:3px 0 0;color:var(--muted)}
           </div>
           <figcaption>La lettera del disco in più può essere diversa da F:. «Mario» è un esempio: cerca il nome che usavi nella macchina virtuale. Alcune cartelle possono avere il nome in inglese (Users, Documents…).</figcaption>
         </figure>
-        <p>Se Windows dice che non hai le autorizzazioni, premi <span class="ui">Continua</span> e poi <span class="ui">Sì</span>.</p>
+        <div class="callout danger"><div><strong>Se leggi «accesso permanente», premi Annulla.</strong>«Continua» può cambiare i permessi anche delle sottocartelle e dei file. Non togliere la spunta «Sola lettura». Fai esaminare una copia separata da un tecnico.</div></div>
         <figure>
-          <div class="mock dlg" role="img" aria-label="Avviso sulle autorizzazioni: premere Continua">
+          <div class="mock dlg" role="img" aria-label="Avviso di accesso permanente: scegli Annulla, non Continua.">
             <div class="tb"><span>Documenti</span><i>✕</i></div>
             <div class="bd">
               <div class="msg7"><span class="ic">🛡️</span><span>Non si dispone delle autorizzazioni necessarie per accedere a questa cartella.<br><br>Fare clic su Continua per ottenere l'accesso permanente alla cartella.</span></div>
-              <div class="btns"><span class="btn hl">Continua</span><span class="btn">Annulla</span></div>
+              <div class="btns"><span class="btn">Continua</span><span class="btn hl">Annulla</span></div>
             </div>
           </div>
         </figure>
-      </li>
-      <li><b>Copia</b> le cartelle che ti servono in una cartella del PC: tasto destro › <span class="ui">Copia</span>, poi nella cartella di destinazione tasto destro › <span class="ui">Incolla</span>. Solo copiare: non spostare e non cancellare nulla dal disco in più, perché è il tuo backup.</li>
-      <li>Quando hai finito, <b>riavvia il PC</b>: il disco in più sparisce da solo. Solo dopo stacca il disco del backup.</li>
-    </ol>
-    <div class="callout ok"><div class="ico">💡</div><div>Dopo la copia, installa sul PC i programmi che ti servono e apri con loro i tuoi file. Per email e preferiti del browser cerca nel programma la funzione «Importa».</div></div>
+    <p>Se hai accesso, scegli un file › tasto destro › <span class="ui">Copia</span>. Nella cartella vuota sul PC fai clic con il tasto destro › <span class="ui">Incolla</span>. Non sostituire file esistenti.</p>
+    <p class="expect"><b>Cosa dovresti vedere</b>La copia si apre dal PC. Solo allora copia le altre cartelle che servono. Anche se la prova non riesce, scollega il disco virtuale come indicato qui sotto.</p>
+    <div class="pager"><a class="back" href="#a-m2">Indietro</a><a class="next" href="#scollega">Scollega il VHD</a></div>
   </section>
 
-  <section class="card t-indigo" id="verifica">
+  <section class="card t-amber" id="scollega">
     <div class="sec-head">
-      <div class="sec-icon">🔎</div>
-      <div><h2>Verifica con Parallels</h2><p class="sec-sub"><span class="tag sb">Strada B</span>Procedura ricontrollata a dicembre 2026</p></div>
+      <div class="sec-icon">3</div>
+      <div><h2>Scollega il disco virtuale</h2><p class="sec-sub"><span class="tag sb">Con assistenza</span> Solo file · 3 di 3</p></div>
     </div>
-    <p class="hint">Questi controlli riguardano la strada B. La strada A usa solo il ripristino dei file di Windows 7 e non ha questi problemi.</p>
-    <div class="callout ok big"><div class="ico">✅</div><div><b>La procedura è valida.</b> L'immagine creata da Windows 7 dentro Parallels è una normale immagine di Windows: si ripristina sul PC reale con gli strumenti di Windows 7, senza Parallels. Servono però alcuni accorgimenti, già inclusi nei passi.</div></div>
-    <ul class="vlist">
-      <li><span class="st ok">✓</span><div><b>Versione di Parallels</b><p>Windows 7 funziona solo sui Mac con processore Intel, dove l'ultima versione installabile è <b>Parallels Desktop 26</b>. La versione 27 funziona solo sui Mac con chip Apple, che non eseguono Windows 7: un motivo in più per spostarlo su un PC.</p></div></li>
-      <li><span class="st at">!</span><div><b>BIOS o UEFI</b><p>Le macchine virtuali Windows 7 di Parallels di solito si avviano in modalità BIOS. Il PC deve usare la stessa modalità, altrimenti il ripristino si ferma con un errore sul «firmware». → <a href="#p0-disk">Passo 0 · controllo del disco</a></p></div></li>
-      <li><span class="st at">!</span><div><b>Spazio sul disco</b><p>Il ripristino richiede un disco grande almeno quanto le partizioni della macchina virtuale, anche se sono quasi vuote. Se serve, si possono ridurre prima. → <a href="#p0-disk">Passo 0 · controllo del disco</a></p></div></li>
-      <li><span class="st at">!</span><div><b>Driver del disco</b><p>Su hardware diverso Windows 7 può fermarsi con la schermata blu 0x0000007B. Di solito si risolve cambiando una voce del BIOS («SATA Mode»), senza toccare Windows. → <a href="#passo1">Passo 1</a> e <a href="#faq-7b">Problemi</a></p></div></li>
-      <li><span class="st at">!</span><div><b>Parallels Tools</b><p>Sul PC reale non servono, e i loro driver possono bloccare mouse e tastiera: vanno disinstallati prima di creare l'immagine. Un'istantanea di Parallels permette poi di riavere la macchina virtuale com'era. → <a href="#p0-tools">Passo 0 · Parallels Tools</a></p></div></li>
-      <li><span class="st in">i</span><div><b>Supporto di Windows 7</b><p>Microsoft non offre più il download di Windows 7: serve un DVD o un file ISO già in tuo possesso (in alternativa si può tentare con una chiavetta di Windows 10/11). Se il PC ha già Windows 7 spesso non serve: vedi il <a href="#p2-nousb">Passo 2</a>. Rufus 4 non funziona su Windows 7; la versione 3.22 sì, anche dentro la macchina virtuale.</p></div></li>
-      <li><span class="st in">i</span><div><b>Nessuna garanzia ufficiale</b><p>Microsoft non garantisce il ripristino su hardware diverso. I passi di preparazione lo rendono molto più probabile; per i PC troppo moderni c'è il <a href="#pianob">Piano B</a>.</p></div></li>
-    </ul>
-    <details class="faq"><summary>📚 Fonti consultate</summary>
-      <div class="a"><ul>
-        <li><a href="https://kb.parallels.com/en/131175">Parallels: compatibilità con i Mac Intel (Parallels Desktop 26 e 27)</a></li>
-        <li><a href="https://kb.parallels.com/en/131103">Parallels Desktop 26: requisiti e sistemi ospiti supportati</a></li>
-        <li><a href="https://kb.parallels.com/en/130217">Parallels: macchine Intel sui Mac con chip Apple (Windows 7 non supportato)</a></li>
-        <li><a href="https://mskb.pkisolutions.com/kb/922976">Microsoft KB922976: errore 0x7B dopo il cambio della modalità SATA (archivio)</a></li>
-        <li><a href="https://learn.microsoft.com/en-my/answers/questions/5567711/restoral-issues-with-an-image-backup">Microsoft Q&amp;A: immagine non ripristinabile con firmware diverso (BIOS/EFI)</a></li>
-        <li><a href="https://learn.microsoft.com/en-nz/answers/questions/2414328/system-image-restore-when-size-of-c-drive-changed">Microsoft Q&amp;A: dimensione del disco e ripristino dell'immagine</a></li>
-        <li><a href="https://learn.microsoft.com/en-us/answers/questions/5764137/download-the-original-image-of-windows-7x64-pro">Microsoft Q&amp;A: Windows 7 non più scaricabile</a></li>
-        <li><a href="https://github.com/pbatard/rufus/releases">Rufus: tutte le versioni (la 3.22 è l'ultima per Windows 7)</a></li>
-        <li><a href="https://knowledge.broadcom.com/external/article/332355/keyboard-or-mouse-do-not-work-in-a-windo.html">Broadcom/VMware: mouse e tastiera bloccati da driver «filtro» dopo la migrazione</a></li>
-      </ul></div>
-    </details>
+    <p>Chiudi le finestre dei file. Torna in <span class="ui">Gestione disco</span>. Individua il disco virtuale aggiunto poco fa. Se hai dubbi sul numero o sul percorso, fermati.</p>
+    <p>Fai clic con il tasto destro sul riquadro a sinistra del disco virtuale e scegli <span class="ui">Scollega VHD</span>. Verifica il percorso. <b>Lascia vuota</b> qualsiasi opzione per eliminare il file e conferma solo lo scollegamento.</p>
+    <figure>
+      <div class="mock dlg" role="img" aria-label="Scollega disco rigido virtuale: la casella Elimina il file deve rimanere vuota.">
+        <div class="tb"><span>Scollega disco rigido virtuale</span><i>✕</i></div>
+        <div class="bd">
+          <div class="info7">…\Backup 2026-11-12…\9c0b47…7d.vhd</div>
+          <div class="opt"><span class="cb"></span><span>Elimina il file del disco rigido virtuale</span></div>
+          <div class="btns"><span class="btn">OK</span><span class="btn">Annulla</span></div>
+        </div>
+      </div>
+      <figcaption>Scollega soltanto. Non eliminare il file del backup.</figcaption>
+    </figure>
+    <p class="expect"><b>Cosa dovresti vedere</b>Il disco virtuale scompare. Il disco esterno è ancora collegato: ora puoi espellerlo in sicurezza.</p>
+    <div class="pager"><a class="back" href="#vhd-file">Indietro</a><a class="next" href="#fine">Avanti</a></div>
+  </section>
+
+  <section class="card t-violet" id="verifica">
+    <div class="sec-head">
+      <div class="sec-icon">B</div>
+      <div><h2>Serve davvero il ripristino completo?</h2><p class="sec-sub"><span class="tag sb">Da eseguire con assistenza</span></p></div>
+    </div>
+    <div class="callout danger"><div class="ico" aria-hidden="true">⚠️</div><div><strong>Non aggiunge i programmi al PC.</strong>Il ripristino sostituisce Windows e può cancellare programmi, file e partizioni del disco di destinazione. Sul nuovo hardware Windows potrebbe non avviarsi.</div></div>
+    <p>Se puoi reinstallare i programmi, <a href="#stradaA">recupera solo i file</a>. Altrimenti, prima di proseguire, fai questi controlli con chi ti aiuta.</p>
+    <h3>Il backup che hai già</h3>
+    <p>Apri il disco esterno in <span class="ui">Computer</span>. Cerca <b>WindowsImageBackup</b> nella finestra principale, senza rinominare o spostare nulla. Non serve rifare il backup solo perché viene da Parallels.</p>
+    <figure>
+      <div class="mock exp7" role="img" aria-label="Sul disco esterno cerca WindowsImageBackup nella cartella principale.">
+        <div class="addr"><span>Computer</span> › <span class="on">Disco del backup (E:)</span></div>
+        <div class="grid one"><div class="it hl"><span class="fold y"></span><span>WindowsImageBackup</span></div><div class="it"><span class="fold y"></span><span>Altre cartelle…</span></div></div>
+      </div>
+    </figure>
+    <p class="expect"><b>Cosa dovresti vedere</b>La cartella dell’immagine. Non basta che esista: prima di confermare il ripristino, Windows dovrà riconoscere la copia con il nome e la data attesi.</p>
+    <p>L’immagine comprende solo i dischi e i dati inclusi alla data del backup. Controlla anche le <a href="#mac">cartelle condivise con il Mac</a>. Conserva l’originale e, se possibile, una seconda copia del backup.</p>
+    <div class="pager"><a class="back" href="#strade">Indietro</a><a class="next" href="#serve">Controlla il PC</a></div>
   </section>
 
   <section class="card t-teal" id="serve">
     <div class="sec-head">
-      <div class="sec-icon">🧰</div>
-      <div><h2>Cosa serve</h2><p class="sec-sub"><span class="tag sb">Strada B</span>Tocca ogni voce quando è pronta</p></div>
+      <div class="sec-icon">B</div>
+      <div><h2>Proteggi il PC prima di iniziare</h2><p class="sec-sub"><span class="tag sb">Con assistenza</span> Verifica di compatibilità</p></div>
     </div>
-    <div class="callout danger"><div class="ico">⚠️</div><div><strong>Il disco del PC verrà cancellato completamente.</strong> Al suo posto ci sarà una copia esatta della macchina virtuale. Se sul PC ci sono foto o documenti da tenere, copiali prima altrove.</div></div>
-    <ul class="checklist">
-      <li><label class="check"><input type="checkbox" id="c1"><span class="box"></span><span class="txt"><b>💾 Il disco del backup</b><span>Deve contenere la cartella <b>WindowsImageBackup</b> nella cartella principale del disco. Non spostarla e non rinominarla.</span></span></label></li>
-      <li><label class="check"><input type="checkbox" id="c2"><span class="box"></span><span class="txt"><b>💿 Chiavetta USB o DVD di Windows 7</b><span>Di solito non serve se il PC ha già Windows 7 che funziona: vedi il <a href="#p2-nousb">Passo 2</a>. Altrimenti: a 32 o 64 bit come la macchina virtuale (<a href="#p0-bit">Passo 0 · 32 o 64 bit</a>). Microsoft non lo fa più scaricare: serve un DVD o un file ISO che hai già. Se hai il file ISO, la chiavetta si crea con il programma gratuito <b>Rufus</b>: vedi <a href="#rufus">come fare</a>, qui sotto.</span></span></label></li>
-      <li><label class="check"><input type="checkbox" id="c3"><span class="box"></span><span class="txt"><b>🖥️ Un PC adatto a Windows 7</b><span>Meglio se prodotto tra il 2009 e il 2014 circa, con avvio «Legacy» o «CSM» nel BIOS. Nei PC più recenti spesso mancano i driver per Windows 7 (USB 3, dischi NVMe) e già durante il ripristino tastiera e mouse possono non funzionare.</span></span></label></li>
-      <li><label class="check"><input type="checkbox" id="c4"><span class="box"></span><span class="txt"><b>📏 Disco del PC abbastanza grande</b><span>Almeno quanto «Riservato per il sistema» + «C:» della macchina virtuale: conta la dimensione, non lo spazio occupato. Come controllarlo (e ridurlo se serve): <a href="#p0-disk">Passo 0 · controllo del disco</a>.</span></span></label></li>
-      <li><label class="check"><input type="checkbox" id="c5"><span class="box"></span><span class="txt"><b>🔌 I driver di Windows 7 per quel PC</b><span>Scaricali prima, dal sito del produttore, su una chiavetta. Il più importante è quello della <b>scheda di rete</b>: senza, niente Internet.</span></span></label></li>
-      <li><label class="check"><input type="checkbox" id="c6"><span class="box"></span><span class="txt"><b>🗂️ Dati del PC messi al sicuro</b><span>Copia altrove foto e documenti presenti sul PC: verrà tutto cancellato.</span></span></label></li>
-    </ul>
-    <div class="progress" aria-hidden="true">
-      <span class="pbar"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i></span>
-      <span class="count"></span>
+    <p>Il fatto che sul PC funzioni già Windows 7 non garantisce che si avvii quello del Mac. Fai verificare questi punti al tecnico.</p>
+    <ol class="steps">
+      <li><b>Possibilità di tornare indietro.</b> Se possibile, fai usare un secondo disco interno vuoto, lasciando il disco originale del PC scollegato e intatto. Altrimenti serve una copia completa e verificata del PC su un altro disco, da scollegare prima del ripristino.</li>
+      <li><b>Capacità.</b> Per prudenza usa una destinazione grande almeno quanto l’intero disco virtuale al momento del backup, non solo i file occupati. Se è più piccola, fermati. Non ridurre le partizioni.</li>
+      <li><b>Avvio e driver.</b> Verifica 32 o 64 bit e la modalità di avvio dell’immagine (BIOS o UEFI). Servono una modalità compatibile sul PC e i driver Windows 7 per il suo disco e le porte USB, anche durante il ripristino.</li>
+      <li><b>Licenze.</b> Controlla se Windows e i programmi possono essere trasferiti e riattivati su questo PC. Non dare per scontato che una licenza preinstallata sia trasferibile.</li>
+    </ol>
+    <div class="callout warn"><div><b>Non cambiare le impostazioni del BIOS per tentativi.</b>Modificare la modalità del disco (RAID, AHCI o IDE) può impedire l’avvio di Windows.</div></div>
+    <p class="expect"><b>Cosa dovresti avere</b>Un disco di destinazione identificato, un modo per ripristinare il PC com’era e la conferma di compatibilità da chi ti assiste.</p>
+    <div class="options">
+      <a href="#passo0">Dove trovo la versione di Windows e la capacità del disco sul Mac? ›<small>Controlli facoltativi, senza rifare il backup.</small></a>
+      <a href="#pianob">Il PC non è compatibile o non sono sicuro ›</a>
     </div>
-    <div class="callout ok all-ready"><div class="ico">🎉</div><div><b>Tutto pronto!</b> Passa al <a href="#passo0">Passo 0</a>.</div></div>
-    <details class="faq" id="rufus"><summary>💿 Come creare la chiavetta dal file ISO (con Rufus)</summary>
-      <div class="a">
-        <ol class="steps">
-          <li>Su un PC con Windows 10 o 11 scarica <b>Rufus</b> dal sito ufficiale <b>rufus.ie</b>. Se usi Windows 7 (anche dentro la macchina virtuale), scarica la versione <b>3.22</b>, l'ultima che funziona su Windows 7.</li>
-          <li>Collega una chiavetta da almeno <b>8 GB</b>: verrà cancellata.</li>
-          <li>Apri Rufus. In «Dispositivo» scegli la chiavetta, poi premi <span class="ui">SELEZIONA</span> e scegli il file ISO di Windows 7.</li>
-          <li>Controlla «Schema partizione» e «Sistema destinazione» come nell'immagine, poi premi <span class="ui">AVVIA</span> e conferma con <span class="ui">OK</span>. Quando la barra diventa verde con «PRONTO», la chiavetta è pronta.
-            <figure>
-              <div class="mock" role="img" aria-label="Rufus: dispositivo la chiavetta, file ISO di Windows 7, schema MBR, sistema BIOS, poi AVVIA">
-                <div class="tb"><span>Rufus</span><i>✕</i></div>
-                <div class="ru">
-                  <p class="rh">Proprietà unità</p>
-                  <div class="fld">Dispositivo<span>CHIAVETTA (E:) [16 GB]</span></div>
-                  <div class="fld">Selezione boot<span>Windows7.iso</span></div>
-                  <div class="rbtn"><span class="cap">1</span><span class="btn hl">SELEZIONA</span></div>
-                  <div class="two"><div class="fld">Schema partizione<span>MBR</span></div><div class="fld">Sistema destinazione<span>BIOS (o UEFI-CSM)</span></div></div>
-                  <div class="stat">PRONTO</div>
-                  <div class="btns"><span class="cap">2</span><span class="btn hl">AVVIA</span><span class="btn">CHIUDI</span></div>
-                </div>
-              </div>
-              <figcaption>Caso BIOS. Se hai annotato <b>UEFI</b>: Schema partizione <b>GPT</b> e Sistema destinazione <b>UEFI (non CSM)</b>. Le scritte possono variare un po' tra le versioni.</figcaption>
-            </figure>
-          </li>
-        </ol>
-      </div>
-    </details>
+    <div class="pager"><a class="back" href="#verifica">Indietro</a><a class="next" href="#passo1">Avanti</a></div>
   </section>
 
   <section class="card t-violet" id="passo0">
     <div class="sec-head">
-      <div class="sec-icon">0</div>
-      <div><h2>Prepara la macchina virtuale</h2><p class="sec-sub"><span class="tag sb">Strada B</span><span class="tag">Consigliato</span><span class="tag alt">Sul Mac</span>30–60 minuti</p></div>
+      <div class="sec-icon" aria-hidden="true">🔎</div>
+      <div><h2>Leggi i dati del Windows sul Mac</h2><p class="sec-sub"><span class="tag alt">Facoltativo</span> Con chi ti assiste</p></div>
     </div>
-    <p>Si fa <b>sul Mac, dentro Windows 7 in Parallels</b>: qualche controllo e poi una <b>nuova immagine del sistema</b>, che prende il posto del backup che hai già. Solo clic, niente da scrivere.</p>
+    <p>Se conosci già queste informazioni, <a href="#serve">torna ai controlli sul PC</a>. Altrimenti apri Windows 7 in Parallels. <b>Non collegare il disco del backup e non modificare nulla.</b></p>
     <ol class="steps">
-      <li id="p0-usb">Avvia Windows 7 in Parallels e collega il disco del backup <b>a Windows</b>, non al Mac: nella barra in alto del Mac scegli <span class="ui">Dispositivi</span> › <span class="ui">USB</span> › nome del disco (nelle versioni meno recenti di Parallels: <span class="ui">USB e Bluetooth</span>).
-        <figure>
-          <div class="mock mdesk" role="img" aria-label="Parallels: menu Dispositivi, USB, poi il disco del backup">
-            <div class="mbar"><span>Parallels Desktop</span><span>Azioni</span><span class="on">Dispositivi</span><span>Finestra</span><span>Aiuto</span></div>
-            <div class="mrow">
-              <div class="mn"><div>CD/DVD</div><div>Disco rigido</div><div>Rete</div><hr><div class="sel">USB <span>›</span></div><div>Stampanti</div><div>Condivisione</div></div>
-              <div class="mn sub"><div class="sel">Disco del backup</div><div>Altri dispositivi…</div></div>
-            </div>
-          </div>
-          <figcaption>Se Parallels chiede dove collegare il disco, scegli l'icona di <b>Windows</b>. I nomi delle voci possono cambiare un po' tra le versioni.</figcaption>
-        </figure>
-        <p class="hint">Se dice che non può collegarlo, prima espelli il disco nel Finder (senza staccarlo) e riprova. Se Windows non lo vede: <span class="ui">Configura</span> › <span class="ui">Hardware</span> › <span class="ui">USB e Bluetooth</span>, togli <span class="ui">Abilita USB 3.1</span> e riavvia la macchina virtuale.</p>
-      </li>
-      <li id="p0-snap">Crea un'<b>istantanea</b> della macchina virtuale, per poterla riportare com'è adesso: menu <span class="ui">Azioni</span> › <span class="ui">Scatta istantanea</span> › <span class="ui">OK</span>.
-        <figure>
-          <div class="mock mdesk" role="img" aria-label="Parallels: menu Azioni, Scatta istantanea">
-            <div class="mbar"><span>Parallels Desktop</span><span class="on">Azioni</span><span>Dispositivi</span><span>Finestra</span></div>
-            <div class="mrow az">
-              <div class="mn"><div>Sospendi</div><div>Arresta</div><div>Riavvia</div><hr><div class="sel">Scatta istantanea…</div><div>Ripristina istantanea</div><div>Gestisci istantanee…</div></div>
-            </div>
-          </div>
-          <figcaption>Se la voce non c'è: <span class="ui">Azioni</span> › <span class="ui">Gestisci istantanee</span> › <span class="ui">Nuova</span>.</figcaption>
-        </figure>
-      </li>
       <li id="p0-bit">Controlla se Windows è a <b>32 o 64 bit</b>: clicca <span class="ui">Start</span>, poi con il tasto destro su <span class="ui">Computer</span> › <span class="ui">Proprietà</span>.
         <figure>
           <div class="mock st7" role="img" aria-label="Menu Start: tasto destro su Computer, poi Proprietà">
-            <div class="rp"><div>Documenti</div><div>Immagini</div><div>Musica</div><div class="on">Computer</div><div>Pannello di controllo</div><div>Dispositivi e stampanti</div></div>
-            <div class="ctx"><div>Apri</div><div>Gestione</div><hr><div class="dis">Mappa unità di rete…</div><hr><div class="hl">Proprietà</div></div>
+            <div class="rp"><div>Documenti</div><div>Immagini</div><div class="on">Computer</div><div>Pannello di controllo</div></div>
+            <div class="ctx"><div>Apri</div><div>Gestione</div><hr><div class="hl">Proprietà</div></div>
           </div>
           <figcaption>Su un Mac, il «tasto destro» si fa con due dita sul trackpad (oppure <kbd>ctrl</kbd> + clic).</figcaption>
         </figure>
-        <p>Nella finestra che si apre guarda la riga <b>«Tipo sistema»</b>:</p>
+        <p>Prendi nota di <b>Tipo sistema</b>, dell’edizione di Windows e del <b>Nome computer</b>.</p>
         <figure>
           <div class="mock" role="img" aria-label="Finestra Sistema: la riga Tipo sistema indica 32 o 64 bit">
             <div class="tb"><span>Sistema</span><i>✕</i></div>
@@ -785,8 +910,8 @@ dd{margin:3px 0 0;color:var(--muted)}
               <div class="mp">
                 <p class="h7">Visualizza informazioni di base sul computer</p>
                 <div class="kv"><span>Edizione Windows</span><b>Windows 7</b></div>
-                <div class="kv"><span>Memoria installata (RAM)</span><b>4,00 GB</b></div>
                 <div class="kv hl"><span>Tipo sistema</span><b>Sistema operativo a 64 bit</b></div>
+                <div class="kv"><span>Nome computer</span><b>PC-MARIO</b></div>
               </div>
             </div>
           </div>
@@ -794,145 +919,132 @@ dd{margin:3px 0 0;color:var(--muted)}
       </li>
       <li id="p0-disk">Controlla il <b>disco</b>: di nuovo <span class="ui">Start</span> › tasto destro su <span class="ui">Computer</span>, ma stavolta scegli <span class="ui">Gestione</span>. Nella colonna a sinistra clicca <span class="ui">Gestione disco</span> (sotto «Archiviazione»).
         <figure>
-          <div class="mock dm" role="img" aria-label="Gestione computer, Gestione disco: Riservato per il sistema più C è lo spazio minimo; tasto destro su C per Riduci volume">
+          <div class="mock dm" role="img" aria-label="Gestione disco: leggi la capacità dell’intero disco contenente Windows. In questo esempio è di 64 GB.">
             <div class="tb"><span>Gestione computer</span><i>✕</i></div>
             <div class="crumb"><span>Gestione computer (locale)</span>›<span>Archiviazione</span>›<span class="on">Gestione disco</span></div>
             <div class="bd">
-              <div class="dh"><b>Disco 0</b> · Base · 64 GB · Online</div>
+              <div class="dh"><b>Disco 0</b> · Base · <mark>64 GB</mark> · Online</div>
               <div class="disk">
                 <div class="pt rs"><b>Riservato per il sistema</b>100 MB NTFS</div>
-                <div class="pt pick"><b>(C:)</b>63,9 GB NTFS<br>Integro (Avvio, …)</div>
+                <div class="pt"><b>(C:)</b>63,9 GB NTFS<br>Integro (Avvio, …)</div>
               </div>
-              <div class="brk">Riservato + C: = spazio minimo sul PC</div>
-              <div class="ctx"><div class="dis">Apri</div><div class="dis">Esplora</div><hr><div>Estendi volume…</div><div class="hl">Riduci volume…</div><hr><div>Proprietà</div></div>
             </div>
           </div>
-          <figcaption>Esempio di avvio <b>BIOS</b>: c'è «Riservato per il sistema» e nessuna «Partizione di sistema EFI». Attenzione: un disco venduto come «500 GB» in Windows risulta di circa 465 GB.</figcaption>
+          <figcaption>Il disco che contiene Windows non è sempre «Disco 0». Leggi la capacità totale, non lo spazio occupato.</figcaption>
         </figure>
-        <p>Qui controlli due cose:</p>
-        <ul class="ticks">
-          <li><b>Come si avvia:</b> se nel Disco 0 vedi una <b>«Partizione di sistema EFI»</b> l'avvio è <b>UEFI</b>; altrimenti (di solito c'è «Riservato per il sistema») è <b>BIOS</b>, il caso normale con Parallels.</li>
-          <li><b>Lo spazio che serve:</b> «Riservato per il sistema» + «C:» è il minimo che deve avere il disco del PC. Se il disco del PC è più piccolo: tasto destro su <b>C:</b> › <span class="ui">Riduci volume…</span>, indica quanti MB togliere (1 GB = 1024 MB) › <span class="ui">Riduci</span>, lasciando qualche GB di margine.</li>
-        </ul>
-        <div class="note">
-          <b>📝 Annota il risultato (servirà dopo)</b>
-          <div class="choice"><span>Avvio</span><label class="chip"><input type="radio" name="fw" value="bios"><span>BIOS · nessuna partizione EFI</span></label><label class="chip"><input type="radio" name="fw" value="uefi"><span>UEFI · c'è la partizione EFI</span></label></div>
-          <div class="choice"><span>Windows</span><label class="chip"><input type="radio" name="bit" value="64"><span>64 bit</span></label><label class="chip"><input type="radio" name="bit" value="32"><span>32 bit</span></label></div>
-        </div>
       </li>
-      <li id="p0-tools">Disinstalla <b>Parallels Tools</b>, così sul PC reale non restano driver di Parallels che potrebbero bloccare mouse e tastiera: <span class="ui">Start</span> › <span class="ui">Pannello di controllo</span> › <span class="ui">Disinstalla un programma</span> › clic su <span class="ui">Parallels Tools</span> › <span class="ui">Disinstalla</span> › <span class="ui">Sì</span>, poi riavvia Windows.
+      <li>Fai verificare al tecnico come si avvia il sistema. Sul riquadro con il numero del disco, apri con il tasto destro <span class="ui">Proprietà</span> › <span class="ui">Volumi</span>. Lo stile GPT con partizione di sistema EFI indica normalmente UEFI; MBR con partizione di sistema attiva indica normalmente BIOS. Non dedurlo dall’assenza di una singola voce.</li>
+    </ol>
+    <p class="expect"><b>Cosa dovresti avere</b>Nome del computer, versione di Windows, capacità e modalità di avvio. Se il Mac è cambiato dopo il backup, il tecnico deve verificare i dati dell’immagine di allora.</p>
+    <p id="p0-tools">Non disinstallare Parallels Tools e non tornare a una vecchia istantanea per leggere il backup esistente.</p>
+    <p><a href="#p0-img">Solo se il tecnico ha stabilito che serve una nuova immagine</a></p>
+    <div class="pager"><a class="back" href="#serve">Torna ai controlli sul PC</a></div>
+  </section>
+
+  <section class="card t-violet" id="p0-img">
+    <div class="sec-head">
+      <div class="sec-icon" aria-hidden="true">💾</div>
+      <div><h2>Se serve una nuova immagine</h2><p class="sec-sub"><span class="tag sb">Solo con il tecnico</span> Facoltativo · Sul Mac</p></div>
+    </div>
+    <p class="callout warn" id="p0-snap">Salta questa parte se hai già l’immagine giusta. Conserva la macchina virtuale e il primo backup. Un’istantanea non sostituisce una copia indipendente.</p>
+    <ol class="steps">
+      <li id="p0-usb">Lascia scollegato il disco del backup originale. Usa <b>un altro disco</b> adatto al backup di Windows. Nella finestra di Parallels scegli <span class="ui">Dispositivi</span> › <span class="ui">USB</span> › nome del secondo disco.
         <figure>
-          <div class="mock pf" role="img" aria-label="Programmi e funzionalità: selezionare Parallels Tools e premere Disinstalla">
-            <div class="tb"><span>Programmi e funzionalità</span><i>✕</i></div>
-            <div class="tool"><span>Organizza ▾</span><span class="hl">Disinstalla</span><span>Cambia</span><span>Ripristina</span></div>
-            <div class="rows">
-              <div class="r"><span>Altri programmi…</span></div>
-              <div class="r sel"><span>Parallels Tools</span><small>Parallels International GmbH</small></div>
-              <div class="r"><span>Altri programmi…</span></div>
+          <div class="mock mdesk" role="img" aria-label="Parallels: Dispositivi, USB, scegli il secondo disco. Il backup originale deve essere scollegato.">
+            <div class="mbar"><span>Parallels Desktop</span><span class="on">Dispositivi</span></div>
+            <div class="mrow">
+              <div class="mn"><div>Rete</div><div class="sel">USB <span>›</span></div><div>Stampanti</div></div>
+              <div class="mn sub"><div class="sel">Secondo disco</div></div>
             </div>
           </div>
+          <figcaption>Se Parallels chiede dove collegarlo, scegli Windows.</figcaption>
         </figure>
-        <p class="hint">Senza Parallels Tools il mouse resta «dentro» la finestra di Windows: per liberarlo premi <kbd>ctrl</kbd> + <kbd>alt</kbd>. Non reinstallarli: alla fine basterà tornare all'istantanea (vedi <a href="#p0-back">l'ultimo punto</a>).</p>
       </li>
-      <li id="p0-img">Crea la nuova immagine: <span class="ui">Start</span> › <span class="ui">Pannello di controllo</span> › <span class="ui">Backup del computer</span> (sotto «Sistema e sicurezza»). Nella colonna a sinistra clicca <span class="ui">Crea un'immagine del sistema</span>.
+      <li>In Windows 7 apri <span class="ui">Pannello di controllo</span> › <span class="ui">Backup e ripristino</span> › <span class="ui">Crea un’immagine del sistema</span>.
         <figure>
-          <div class="mock" role="img" aria-label="Backup e ripristino: a sinistra Crea un'immagine del sistema">
-            <div class="tb"><span>Backup e ripristino</span><i>✕</i></div>
-            <div class="sys7">
-              <div class="lp"><div>Pagina iniziale Pannello di controllo</div><div class="lk hl">Crea un'immagine del sistema</div><div class="lk">Crea un disco di ripristino del sistema</div></div>
-              <div class="mp"><p class="h7">Esegui backup o ripristino dei file</p><div class="kv"><span>Backup</span><b>…</b></div><div class="kv"><span>Ripristino</span><b>…</b></div></div>
-            </div>
-          </div>
-        </figure>
-        <p>Scegli <b>Su un disco rigido</b> e il disco del backup › <span class="ui">Avanti</span> › <span class="ui">Avvia backup</span>.</p>
-        <figure>
-          <div class="mock dlg" role="img" aria-label="Crea un'immagine del sistema: scegliere Su un disco rigido e il disco del backup">
+          <div class="mock dlg" role="img" aria-label="Crea un’immagine del sistema: scegli Su un disco rigido e il secondo disco.">
             <div class="tb"><span>Crea un'immagine del sistema</span><i>✕</i></div>
             <div class="bd">
               <p class="h7">Dove salvare il backup?</p>
               <div class="opt on"><span class="rd"></span><span>Su un disco rigido</span></div>
-              <div class="sel7"><span>Disco del backup (E:)</span></div>
+              <div class="info7">Secondo disco</div>
               <div class="opt dimmed"><span class="rd"></span><span>Su uno o più DVD</span></div>
               <div class="opt dimmed"><span class="rd"></span><span>In un percorso di rete</span></div>
               <div class="btns"><span class="btn pri">Avanti</span><span class="btn">Annulla</span></div>
             </div>
           </div>
         </figure>
-        <p class="hint">Alla fine, se chiede di creare un «disco di ripristino del sistema», rispondi <span class="ui">No</span>.</p>
+        <p>Seleziona il secondo disco, controlla i volumi inclusi e la destinazione, poi <span class="ui">Avanti</span> › <span class="ui">Avvia backup</span>. Attendi la conferma.</p>
       </li>
-      <li id="p0-end">Scollega il disco in sicurezza: clicca l'icona <span class="ui">Rimozione sicura dell'hardware ed espulsione supporti</span> vicino all'orologio (se non la vedi, prima clicca la freccia ▲) › <span class="ui">Espelli</span> e il nome del disco.
-        <figure>
-          <div class="mock" role="img" aria-label="Barra delle applicazioni: icona di rimozione sicura, poi Espelli il disco del backup">
-            <div class="tray">
-              <div class="pop"><div class="dis">Apri Dispositivi e stampanti</div><div class="hl">Espelli Disco del backup</div></div>
-              <div class="bar"><span>▲</span><span class="usb">🔌</span><span class="clk">10:30</span></div>
-            </div>
-          </div>
-        </figure>
-        <p>Poi, aprendo il disco sul Mac, controlla che ci sia la cartella <b>WindowsImageBackup</b>:</p>
-        <figure>
-          <div class="mock fnd" role="img" aria-label="Sul Mac: la cartella WindowsImageBackup è nella cartella principale del disco">
-            <div class="tbm"><span class="lights"><i></i><i></i><i></i></span><span>Disco del backup</span></div>
-            <div class="bd">
-              <div class="side"><b>Posizioni</b><div class="on">Disco del backup</div></div>
-              <div class="ls">
-                <div class="r hl"><span class="fold"></span><span>WindowsImageBackup</span></div>
-                <div class="r"><span class="fold"></span><span>Altre cartelle…</span></div>
-              </div>
-            </div>
-          </div>
-          <figcaption>La cartella deve stare nella cartella principale del disco, con questo nome esatto.</figcaption>
-        </figure>
-      </li>
-      <li id="p0-back">Riporta la macchina virtuale com'era (con Parallels Tools): menu <span class="ui">Azioni</span> › <span class="ui">Ripristina istantanea</span>. Le modifiche di questo passo vengono annullate, ma l'immagine resta al sicuro sul disco del backup.</li>
+      <li id="p0-end">Usa <span class="ui">Rimozione sicura dell’hardware</span> in Windows. Scollega il dispositivo dal menu USB di Parallels. Se compare nel Finder, espellilo anche lì prima di staccare il cavo.</li>
     </ol>
-    <div class="callout ok"><div class="ico">👌</div><div>Se salti questo passo puoi provare con il backup che hai già: spesso funziona, ma i problemi sono più probabili. Fai comunque almeno il <a href="#p0-disk">controllo del disco</a>.</div></div>
+    <p class="expect" id="p0-back"><b>Cosa dovresti avere</b>Una nuova immagine sul secondo disco, senza aver toccato la copia originale. Falla verificare prima di usarla.</p>
+    <div class="pager"><a class="back" href="#passo0">Indietro</a><a class="next" href="#verifica">Verifica il backup</a></div>
   </section>
   <section class="card t-amber" id="passo1">
     <div class="sec-head">
-      <div class="sec-icon">1</div>
-      <div><h2>Imposta il BIOS del PC</h2><p class="sec-sub"><span class="tag sb">Strada B</span><span class="tag alt">Sul PC</span>Il menu che si apre all'accensione</p></div>
+      <div class="sec-icon">B</div>
+      <div><h2>Serve la chiavetta?</h2><p class="sec-sub"><span class="tag sb">Con assistenza</span> Ripristino completo</p></div>
     </div>
-    <p class="hint">🔀 Se il PC ha già Windows 7 e usi il ripristino <a href="#p2-nousb">senza chiavetta</a>, questo passo di solito non serve.</p>
-    <p>Accendi il PC e premi subito, più volte, il tasto del setup: di solito <kbd>F2</kbd>, <kbd>Canc</kbd> o <kbd>F10</kbd> (lo indica la prima schermata). Imposta la modalità di avvio in base a quanto hai annotato nel <a href="#p0-disk">Passo 0</a>:</p>
-    <div class="split">
-      <div><h4>📝 BIOS (caso normale)</h4>Nel Passo 0 non c'era la «Partizione di sistema EFI». <b>Boot Mode</b> su <b>Legacy</b>, oppure <b>CSM</b> attivo (Enabled).</div>
-      <div><h4>📝 UEFI</h4>Nel Passo 0 c'era la «Partizione di sistema EFI». <b>Boot Mode</b> su <b>UEFI</b>; se c'è la voce <b>CSM</b>, lasciala attiva.</div>
-    </div>
-    <p>Poi, in tutti e due i casi:</p>
-    <ul class="ticks">
-      <li><b>Secure Boot</b> disattivato (Disabled)</li>
-      <li><b>SATA Mode</b> su <b>AHCI</b> (se è su RAID o Intel RST)</li>
-      <li>Salva ed esci: di solito <kbd>F10</kbd> › <span class="ui">Yes</span></li>
-    </ul>
+    <p><b>Il disco esterno con l’immagine serve sempre.</b> La chiavetta di avvio o il DVD sono un’altra cosa: aprono gli strumenti di ripristino anche quando il PC non parte.</p>
+    <p>Prima di iniziare, prepara e prova un supporto di emergenza di Windows 7 compatibile con l’immagine. Verifica che permetta di aprire il ripristino e vedere il disco, <b>senza confermare operazioni</b>.</p>
     <figure>
-      <div class="mock bios" role="img" aria-label="Esempio di BIOS: Boot Mode Legacy, CSM attivo, Secure Boot disattivato, SATA Mode AHCI">
-        <div class="bt">BIOS SETUP UTILITY</div>
-        <div class="tabs"><span>Main</span><span>Advanced</span><span class="on">Boot</span><span>Security</span><span>Exit</span></div>
-        <div class="rows">
-          <div class="row"><span>Boot Mode</span><b>[Legacy]</b></div>
-          <div class="row"><span>CSM Support</span><b>[Enabled]</b></div>
-          <div class="row"><span>Secure Boot</span><b>[Disabled]</b></div>
-          <div class="row"><span>SATA Mode</span><b>[AHCI]</b></div>
-        </div>
-        <div class="bf"><span>F10: Save &amp; Exit</span><span>Esc: Exit</span></div>
+      <div class="mock" role="img" aria-label="Backup e ripristino: Crea un disco di ripristino del sistema serve a preparare un CD o DVD di emergenza.">
+        <div class="tb"><span>Backup e ripristino</span><i>✕</i></div>
+        <div class="sys7"><div class="mp">
+          <div class="lk dim">Crea un’immagine del sistema</div>
+          <div class="lk hl">Crea un disco di ripristino del sistema</div>
+        </div></div>
       </div>
-      <figcaption>Esempio per il caso BIOS: nomi e posizione delle voci cambiano da PC a PC. Se una voce non c'è, va bene così.</figcaption>
+      <figcaption>Con un masterizzatore e un CD/DVD vuoto: Windows 7 › Pannello di controllo › Backup e ripristino › Crea un disco di ripristino del sistema.</figcaption>
     </figure>
-    <p class="hint">ℹ️ Se sul PC c'è Windows 10/11, dopo queste modifiche potrebbe non avviarsi più: è normale, tanto verrà sostituito.</p>
+    <p class="expect"><b>Cosa dovresti avere</b>Il disco di backup e un supporto di avvio funzionante, separati dal disco su cui ripristinare.</p>
+    <div class="options">
+      <a href="#p2-nousb">Il PC ha già Windows 7 funzionante ›<small>Puoi tentare l’avvio del ripristino senza chiavetta. Windows potrebbe comunque richiederla.</small></a>
+      <a href="#passo2">Uso un disco vuoto o il PC non parte ›<small>Avvia il ripristino da una chiavetta o da un DVD compatibile.</small></a>
+      <a href="#rufus">Ho un file ISO e devo preparare la chiavetta ›</a>
+    </div>
+    <div class="pager"><a class="back" href="#serve">Indietro</a></div>
   </section>
 
-  <section class="card t-blue" id="passo2">
+  <section class="card t-amber" id="rufus">
     <div class="sec-head">
-      <div class="sec-icon">2</div>
-      <div><h2>Ripristina l'immagine</h2><p class="sec-sub"><span class="tag sb">Strada B</span><span class="tag alt">Sul PC</span>La parte principale</p></div>
+      <div class="sec-icon" aria-hidden="true">💿</div>
+      <div><h2>Prepara una chiavetta di avvio</h2><p class="sec-sub"><span class="tag sb">Con assistenza</span> Solo se manca il supporto</p></div>
     </div>
-    <p class="hint">Le schermate qui sotto sono ricostruzioni: le scritte reali possono essere leggermente diverse.</p>
-    <details class="faq pick" id="p2-nousb"><summary>🔀 Il PC ha già Windows 7 che funziona? Puoi fare a meno della chiavetta</summary>
-      <div class="a">
-        <p>Vale se il Windows del PC è a 32 o 64 bit <b>come quello della macchina virtuale</b> e si avvia nella <b>stessa modalità</b> (BIOS o UEFI). Controllalo sul PC come hai fatto nel Passo 0: <a href="#p0-bit">32 o 64 bit</a> e <a href="#p0-disk">controllo del disco</a>. Se qualcosa è diverso, o se questa strada non funziona, usa la chiavetta con i passi qui sotto. Il <a href="#passo1">Passo 1</a> di solito non serve: se Windows 7 parte, il BIOS è già a posto.</p>
+    <div class="callout danger"><div><strong>Rufus cancella la chiavetta selezionata.</strong>Prima di aprirlo stacca il disco con il backup e ogni altra unità esterna. Usa solo una chiavetta vuota.</div></div>
+    <ol class="steps">
+      <li>Su un PC Windows supportato apri <a href="https://rufus.ie/it/">Rufus dal sito ufficiale</a>. Collega una chiavetta vuota da almeno 8 GB.</li>
+      <li>Controlla nome e capacità in <span class="ui">Dispositivo</span>. Premi <span class="ui">Seleziona</span> e scegli un file ISO originale di Windows 7 della stessa architettura dell’immagine (32 o 64 bit), <b>non</b> il file VHD.</li>
+      <li>Fai verificare lo schema al tecnico: per BIOS di solito MBR, per UEFI di solito GPT e supporto compatibile a 64 bit. Se il tipo di avvio richiesto non è disponibile, fermati.</li>
+    </ol>
+    <figure>
+      <div class="mock" role="img" aria-label="Esempio Rufus: verifica la chiavetta vuota, il nome e la capacità, poi seleziona la ISO di Windows 7.">
+        <div class="tb"><span>Rufus</span><i>✕</i></div>
+        <div class="ru">
+          <p class="rh">Proprietà unità</p>
+          <div class="fld">Dispositivo<span>CHIAVETTA (E:) [16 GB]</span></div>
+          <div class="fld">Selezione boot<span>Windows7.iso</span></div>
+          <div class="rbtn"><span class="btn hl">SELEZIONA</span></div>
+          <div class="btns"><span class="btn">AVVIA</span><span class="btn">CHIUDI</span></div>
+        </div>
+      </div>
+      <figcaption>Esempio: la lettera da sola non identifica la chiavetta.</figcaption>
+    </figure>
+    <p>Solo dopo aver ricontrollato che l’unico dispositivo selezionato sia la chiavetta vuota, premi <span class="ui">Avvia</span>. Aspetta il completamento della scrittura.</p>
+    <p class="expect"><b>Cosa dovresti vedere</b>La barra di avanzamento termina senza errori. Espelli la chiavetta in sicurezza e falla provare sul PC prima di procedere.</p>
+    <div class="pager"><a class="back" href="#passo1">Torna alla scelta dell’avvio</a></div>
+  </section>
+
+  <section class="card t-blue" id="p2-nousb">
+    <div class="sec-head">
+      <div class="sec-icon">B</div>
+      <div><h2>Avvia il ripristino da Windows 7</h2><p class="sec-sub"><span class="tag sb">Con assistenza</span> Senza usare subito la chiavetta</p></div>
+    </div>
+    <div class="callout danger"><div><strong>Qui rischi di perdere il Windows attuale.</strong>Procedi solo con un tecnico e una copia completa del PC già verificata e scollegata. Per mantenere il disco originale intatto usa invece un disco vuoto e <a href="#passo2">l’avvio esterno</a>.</div></div>
+    <p>Il PC deve avere gli strumenti di recupero funzionanti. Verifica con il tecnico che l’ambiente di ripristino sia compatibile con l’immagine per architettura (32/64 bit) e avvio (BIOS/UEFI).</p>
         <ol class="steps">
-          <li>Collega il disco del backup. I dati del PC verranno cancellati: se ti servono, copiali prima altrove.</li>
+          <li>Collega il disco con l’immagine di Windows fatta sul Mac. Lascia scollegate le altre unità non necessarie.</li>
           <li>Clicca <span class="ui">Start</span> › <span class="ui">Pannello di controllo</span>. In alto a destra, in «Visualizza per», scegli <span class="ui">Icone grandi</span>, poi clicca <span class="ui">Ripristino</span>.
             <figure>
               <div class="mock" role="img" aria-label="Pannello di controllo a icone grandi: cliccare Ripristino">
@@ -966,38 +1078,51 @@ dd{margin:3px 0 0;color:var(--muted)}
               </div>
             </figure>
           </li>
-          <li>Windows propone di fare prima un backup dei file del PC: premi <span class="ui">Ignora</span>, poi <span class="ui">Riavvia</span>.
+          <li>Se Windows propone un backup e non hai già messo al sicuro il PC, premi <span class="ui">Annulla</span>. Non salvare nulla sul disco che contiene l’immagine del Mac.
             <figure>
-              <div class="mock dlg" role="img" aria-label="Proposta di backup dei file: premere Ignora, poi Riavvia">
+              <div class="mock dlg" role="img" aria-label="Se non hai una copia verificata del PC, scegli Annulla.">
                 <div class="tb"><span>Metodi di ripristino avanzati</span><i>✕</i></div>
                 <div class="bd">
                   <p class="h7">Eseguire il backup dei file?</p>
                   <p class="sub7">I file creati o modificati dopo il backup verrebbero persi.</p>
-                  <div class="btns"><span class="btn off">Esegui backup ora</span><span class="btn hl">Ignora</span><span class="btn">Annulla</span></div>
+                  <div class="btns"><span class="btn">Esegui backup ora</span><span class="btn">Ignora</span><span class="btn hl">Annulla</span></div>
                 </div>
               </div>
-              <figcaption>Nella schermata successiva premi «Riavvia».</figcaption>
+              <figcaption>In caso di dubbio fermati qui: puoi ancora annullare.</figcaption>
             </figure>
           </li>
-          <li>Il PC si riavvia nel ripristino. Se chiede la tastiera lascia <b>Italiano</b>; se chiede nome utente e password, usa quelli del PC. Poi prosegui da «<a href="#p2-img">Lascia selezionata l'immagine più recente</a>», qui sotto. Alla fine stacca solo il disco del backup.</li>
+          <li>Solo se il tecnico ha già verificato e scollegato la copia completa del PC, può scegliere «Ignora» per saltare il nuovo backup e poi <span class="ui">Riavvia</span>. Se richiesto, seleziona la tastiera italiana e accedi con l’account del PC.</li>
         </ol>
+    <p class="expect"><b>Cosa dovresti vedere</b>La richiesta di scegliere un’immagine. Se manca l’opzione o Windows deve cancellare il disco da cui esegue il recupero, fermati. Potrebbe servire il <a href="#passo2">supporto di avvio esterno</a>.</p>
+    <div class="pager"><a class="back" href="#passo1">Indietro</a><a class="next" href="#p2-img">Verifica l’immagine</a></div>
+  </section>
+
+  <section class="card t-blue" id="passo2">
+    <div class="sec-head">
+      <div class="sec-icon">B</div>
+      <div><h2>Avvia da chiavetta o DVD</h2><p class="sec-sub"><span class="tag sb">Con assistenza</span> Avvio esterno</p></div>
+    </div>
+    <p>Fai usare al tecnico il menu di avvio temporaneo del PC. Il tasto dipende dal modello, per esempio <kbd>F12</kbd> o <kbd>Esc</kbd>. Non modificare le impostazioni permanenti.</p>
+    <fieldset>
+      <legend>Come si avviava Windows sul Mac?</legend>
+      <div class="boot-choices">
+        <label><input type="radio" name="fw" value="bios" autocomplete="off"> BIOS</label>
+        <label><input type="radio" name="fw" value="uefi" autocomplete="off"> UEFI</label>
       </div>
-    </details>
+      <p class="hint">Seleziona solo la modalità confermata da chi ti aiuta. Se non la conosci, fermati e <a href="#passo0">controlla i dati di origine</a>.</p>
+    </fieldset>
+    <figure>
+      <div class="mock bootm" role="img" aria-label="Menu di avvio: voce con prefisso UEFI per UEFI, senza il prefisso per BIOS.">
+        <div class="bt">Please select boot device:</div>
+        <div class="it uefi-row"><span>UEFI: USB Flash Drive</span><span class="pill ok">Solo UEFI</span></div>
+        <div class="it bios-row"><span>USB Flash Drive</span><span class="pill ok">Solo BIOS</span></div>
+        <div class="bh">↑ ↓ per spostarti · Invio per confermare</div>
+      </div>
+      <figcaption>È un esempio. Se non vedi la voce adatta, non scegliere l’altra per tentativi.</figcaption>
+    </figure>
     <ol class="steps">
-      <li>Collega il <b>disco del backup</b> e la <b>chiavetta di Windows 7</b>, possibilmente a porte <b>USB 2.0</b> (di solito non sono blu). Scollega ogni altro disco o chiavetta.</li>
-      <li>Accendi il PC e premi subito il tasto del <b>menu di avvio</b>: <kbd>F12</kbd>, <kbd>F11</kbd>, <kbd>F8</kbd> o <kbd>Esc</kbd>, secondo la marca. Scegli la chiavetta, la voce <b>senza «UEFI»</b>.
-        <figure>
-          <div class="mock bootm" role="img" aria-label="Menu di avvio: scegliere la voce USB senza UEFI">
-            <div class="bt">Please select boot device:</div>
-            <div class="it"><span class="lbl">Windows Boot Manager</span></div>
-            <div class="it no"><span class="lbl">UEFI: USB Flash Drive</span><span class="pill ko">✗ No</span></div>
-            <div class="it yes"><span class="lbl">USB Flash Drive</span><span class="pill ok">✓ Questa</span></div>
-            <div class="bh">↑ ↓ per spostarti · Invio per confermare</div>
-          </div>
-          <figcaption>Hai annotato <b>UEFI</b> nel <a href="#p0-disk">Passo 0</a>? Allora scegli proprio la voce che inizia con «UEFI:».</figcaption>
-        </figure>
-      </li>
-      <li>Compare la scelta della lingua: lascia <b>Italiano</b> e premi <span class="ui">Avanti</span>.
+      <li>Lascia scollegati i dischi da conservare. Inserisci il DVD o la chiavetta di Windows 7, avvia il PC dal supporto nella modalità corretta e collega il disco del backup. Se usi un disco di ripristino puoi arrivare direttamente agli strumenti di recupero.</li>
+      <li>Se appare la scelta della lingua, scegli <b>Italiano</b> e premi <span class="ui">Avanti</span>.
         <figure>
           <div class="mock w7" role="img" aria-label="Installazione di Windows: lasciare la lingua italiana e premere Avanti">
             <div class="win">
@@ -1013,7 +1138,7 @@ dd{margin:3px 0 0;color:var(--muted)}
           </div>
         </figure>
       </li>
-      <li>Nella schermata successiva clicca <b>«Ripristina il computer»</b> in basso a sinistra. <b>Non</b> cliccare «Installa»!
+      <li>Se vedi la finestra di installazione, clicca su <b>«Ripristina il computer»</b> in basso a sinistra. <b>Non</b> cliccare «Installa».
         <figure>
           <div class="mock w7" role="img" aria-label="Installazione di Windows 7: cliccare Ripristina il computer in basso a sinistra">
             <div class="win">
@@ -1030,10 +1155,9 @@ dd{margin:3px 0 0;color:var(--muted)}
           </div>
         </figure>
       </li>
-      <li>Se ti chiede di <b>riparare le opzioni di avvio</b>, rispondi <span class="ui">No</span>.</li>
-      <li>Scegli la <b>seconda opzione</b>, quella con l'<b>immagine del sistema creata in precedenza</b> › <span class="ui">Avanti</span>.
+      <li>Scegli <span class="ui">Ripristino immagine del sistema</span> o l’opzione con l’<b>immagine creata in precedenza</b>. Non scegliere il ripristino di fabbrica o la riparazione dell’avvio.
         <figure>
-          <div class="mock dlg" role="img" aria-label="Opzioni ripristino di sistema: scegliere la seconda opzione">
+          <div class="mock dlg" role="img" aria-label="Opzioni di ripristino: seleziona l’immagine del sistema creata in precedenza.">
             <div class="tb"><span>Opzioni ripristino di sistema</span><i>✕</i></div>
             <div class="bd">
               <div class="opt dimmed"><span class="rd"></span><span>Utilizzare gli strumenti di ripristino per risolvere i problemi di avvio di Windows</span></div>
@@ -1043,70 +1167,90 @@ dd{margin:3px 0 0;color:var(--muted)}
           </div>
         </figure>
       </li>
-      <li id="p2-img">Lascia selezionata <b>l'immagine più recente</b> (scelta consigliata) › <span class="ui">Avanti</span>.
+    </ol>
+    <p class="expect"><b>Cosa dovresti vedere</b>La finestra per scegliere l’immagine di sistema. Se tastiera, mouse o dischi non vengono riconosciuti, <a href="#problemi">fermati qui</a>.</p>
+    <div class="pager"><a class="back" href="#passo1">Indietro</a><a class="next" href="#p2-img">Verifica l’immagine</a></div>
+  </section>
+
+  <section class="card t-red" id="p2-img">
+    <div class="sec-head">
+      <div class="sec-icon">!</div>
+      <div><h2>Ultimo controllo prima di cancellare dati</h2><p class="sec-sub"><span class="tag sb">Da eseguire con assistenza</span> Sul PC</p></div>
+    </div>
+    <div class="callout danger"><div><strong>Fermati prima di confermare.</strong>Se sei qui per recuperare solo file, annulla la procedura sul PC prima che inizi il ripristino e <a href="#stradaA">torna al percorso A</a>.</div></div>
+    <p>Controlla il <b>nome del computer</b>, la <b>data e l’ora</b> e il <b>disco di origine</b>. Se la copia proposta non è quella giusta, scegli <span class="ui">Seleziona un’immagine di sistema</span>. Se non la riconosci, annulla.</p>
         <figure>
-          <div class="mock dlg" role="img" aria-label="Ripristino immagine del sistema: lasciare selezionata l'immagine più recente e premere Avanti">
+          <div class="mock dlg" role="img" aria-label="Confronta percorso, data e nome del computer con quelli del backup desiderato.">
             <div class="tb"><span>Ripristino immagine del sistema</span><i>✕</i></div>
             <div class="bd">
               <p class="h7">Selezionare un backup dell'immagine del sistema</p>
-              <div class="opt on"><span class="rd"></span><span>Usa l'immagine di sistema più recente disponibile (scelta consigliata)</span></div>
-              <div class="info7">Percorso: <b>Disco del backup (D:)</b><br>Data e ora: <b>quella del tuo backup</b><br>Computer: <b>nome della VM</b></div>
-              <div class="opt dimmed"><span class="rd"></span><span>Seleziona un'immagine di sistema</span></div>
-              <div class="btns"><span class="btn">&lt; Indietro</span><span class="btn pri">Avanti &gt;</span><span class="btn">Annulla</span></div>
+              <div class="opt"><span class="rd"></span><span>Usa l'immagine di sistema più recente disponibile</span></div>
+              <div class="info7">Percorso: <b>Disco del backup (D:)</b><br>Data e ora: <b>12/11/2026, 10:30</b><br>Computer: <b>PC-MARIO</b></div>
+              <div class="opt"><span class="rd"></span><span>Seleziona un'immagine di sistema</span></div>
+              <div class="btns"><span class="btn">&lt; Indietro</span><span class="btn">Avanti &gt;</span><span class="btn">Annulla</span></div>
             </div>
           </div>
-          <figcaption>Controlla che la data sia quella del backup giusto (il più recente).</figcaption>
+          <figcaption>Questi sono esempi. Le lettere dei dischi possono cambiare durante il recupero.</figcaption>
         </figure>
-      </li>
-      <li>Spunta <b>«Formatta e ripartiziona i dischi»</b> › <span class="ui">Avanti</span> › <span class="ui">Fine</span>. Se la casella è grigia e non si può spuntare, va bene così: prosegui. Se il PC ha <b>più di un disco interno</b>, fatti aiutare: anche gli altri dischi potrebbero essere cancellati, a meno di escluderli con il pulsante a sinistra.
-        <figure>
-          <div class="mock dlg" role="img" aria-label="Spuntare Formatta e ripartiziona i dischi">
-            <div class="tb"><span>Ripristino immagine del sistema</span><i>✕</i></div>
-            <div class="bd">
-              <div class="opt on"><span class="cb">✓</span><span>Formatta e ripartiziona i dischi</span></div>
-              <div class="btns left"><span class="btn">Escludi dischi…</span><span class="btn">Installa driver</span><span class="btn">Avanzate…</span></div>
-              <div class="btns"><span class="btn">&lt; Indietro</span><span class="btn pri">Avanti &gt;</span></div>
-            </div>
-          </div>
-        </figure>
-      </li>
-      <li>Alla domanda finale conferma con <span class="ui">Sì</span>: da qui in poi il disco del PC viene sostituito.
-        <figure>
-          <div class="mock dlg" role="img" aria-label="Conferma finale: premere Sì">
-            <div class="tb"><span>Ripristino immagine del sistema</span><i>✕</i></div>
-            <div class="bd">
-              <div class="msg7"><span class="ic">⚠️</span><span>Tutti i dati presenti nelle unità da ripristinare verranno sostituiti con i dati dell'immagine del sistema.<br><br>Continuare?</span></div>
-              <div class="btns"><span class="btn hl">Sì</span><span class="btn">No</span></div>
-            </div>
-          </div>
-        </figure>
-      </li>
-      <li>⏳ <b>Aspetta</b>: da mezz'ora a qualche ora. Se è un portatile, tienilo in carica. <b>Non spegnere il PC!</b>
-        <figure>
-          <div class="mock dlg" role="img" aria-label="Ripristino in corso: attendere senza spegnere">
-            <div class="tb"><span>Ripristino immagine del sistema</span><i>✕</i></div>
-            <div class="bd">
-              <div>Ripristino del computer dall'immagine del sistema in corso…</div>
-              <div class="prog7"><i></i></div>
-              <p class="sub7">L'operazione può richiedere da alcuni minuti a diverse ore.</p>
-              <div class="btns"><span class="btn off">Interrompi ripristino</span></div>
-            </div>
-          </div>
-        </figure>
-      </li>
-      <li>Quando il PC si riavvia, <b>togli la chiavetta e il disco del backup</b>.</li>
-    </ol>
+    <form id="controlli" autocomplete="off">
+      <fieldset>
+        <legend>Verificate insieme tutte le voci</legend>
+        <label class="check"><input type="checkbox" required>Il tecnico ha verificato compatibilità, driver e supporto di emergenza funzionante.</label>
+        <label class="check"><input type="checkbox" required>Il disco originale del PC è scollegato oppure abbiamo una copia completa verificata e scollegata.</label>
+        <label class="check"><input type="checkbox" required>Nome, data e origine identificano proprio l’immagine del Windows sul Mac.</label>
+        <label class="check"><input type="checkbox" required>Abbiamo identificato il disco di destinazione per modello e capacità. Non è il disco del backup. Gli altri dischi da conservare sono scollegati.</label>
+        <label class="check"><input type="checkbox" required>Accetto di perdere tutto il contenuto del disco di destinazione.</label>
+      </fieldset>
+      <button class="reset" type="reset">Azzera controlli</button>
+      <div aria-live="polite">
+        <p class="blocked callout warn">Se anche una sola voce è incerta, non procedere sul PC. I passaggi finali si aprono solo dopo le cinque verifiche.</p>
+        <p class="approved expect"><b>Controlli segnati</b>Questa pagina non verifica i dischi e non avvia il ripristino. Le operazioni sul PC spettano a chi ti assiste.</p>
+      </div>
+      <div class="approved">
+        <h3>Per il tecnico: conferma sul PC</h3>
+        <ol class="steps">
+          <li>Premi <span class="ui">Avanti</span> e riesamina le unità coinvolte. <b>«Formatta e ripartiziona i dischi» può cancellare anche altre partizioni.</b> Non selezionarla automaticamente. Valutala solo se occorre ricreare la struttura sul disco identificato. Anche senza spunta i volumi ripristinati saranno sovrascritti.</li>
+          <li>Se la destinazione non è certa, un’opzione è bloccata e non sai perché o compaiono altre unità a rischio, annulla. Solo se tutto corrisponde, controlla il riepilogo prima di <span class="ui">Fine</span>. L’ultimo <b>«Sì» avvia la sovrascrittura</b>.
+            <figure>
+              <div class="mock dlg" role="img" aria-label="Conferma di sovrascrittura: nel dubbio scegli No.">
+                <div class="tb"><span>Ripristino immagine del sistema</span><i>✕</i></div>
+                <div class="bd">
+                  <div class="msg7"><span class="ic">⚠️</span><span>I dati presenti nelle unità da ripristinare verranno sostituiti.<br><br>Continuare?</span></div>
+                  <div class="btns"><span class="btn">Sì</span><span class="btn hl">No</span></div>
+                </div>
+              </div>
+              <figcaption>In caso di dubbio, scegli «No» prima che l’operazione inizi.</figcaption>
+            </figure>
+          </li>
+          <li>Una volta iniziato il ripristino, lascia il PC collegato alla corrente. Non spegnerlo e non scollegare il backup durante la copia.
+            <figure>
+              <div class="mock dlg" role="img" aria-label="Ripristino in corso: attendi il messaggio di completamento.">
+                <div class="tb"><span>Ripristino immagine del sistema</span><i>✕</i></div>
+                <div class="bd">
+                  <div>Ripristino del computer in corso…</div>
+                  <div class="prog7"><i></i></div>
+                  <p class="sub7">L’operazione può richiedere diverse ore.</p>
+                </div>
+              </div>
+            </figure>
+          </li>
+        </ol>
+        <p class="expect"><b>Cosa dovresti vedere</b>Windows conferma il completamento senza errori. Solo allora rimuovi il supporto di avvio al riavvio e lascia partire il PC dal disco interno.</p>
+        <div class="pager"><a class="next" href="#passo3">Controlla il primo avvio</a></div>
+      </div>
+    </form>
+    <div class="pager"><a class="back" href="#passo1">Rivedi la scelta dell’avvio</a></div>
   </section>
   <section class="card t-green" id="passo3">
     <div class="sec-head">
-      <div class="sec-icon">3</div>
-      <div><h2>Primo avvio</h2><p class="sec-sub"><span class="tag sb">Strada B</span><span class="tag alt">Sul PC</span>Gli ultimi ritocchi</p></div>
+      <div class="sec-icon">B</div>
+      <div><h2>Controlla il primo avvio</h2><p class="sec-sub"><span class="tag sb">Con assistenza</span> Sul PC</p></div>
     </div>
+    <p>Attendi l’avvio dal disco interno. Se Windows non parte o si riavvia di continuo, <a href="#problemi">non ripetere il ripristino alla cieca</a>. Se parte, espelli in sicurezza il disco di backup e tienilo da parte.</p>
     <ol class="steps">
-      <li>Windows parte e riconosce il nuovo hardware: può <b>riavviarsi da solo</b> più volte. È normale.</li>
-      <li>Installa i <b>driver</b> dalla chiavetta preparata: prima la <b>rete</b>, poi chipset, video e audio. Per vedere cosa manca: <span class="ui">Start</span> › tasto destro su <span class="ui">Computer</span> › <span class="ui">Proprietà</span> › a sinistra <span class="ui">Gestione dispositivi</span>.
+      <li><b>Periferiche.</b> Controlla tastiera, mouse, video, porte USB e le altre periferiche necessarie. Apri <span class="ui">Start</span> › tasto destro su <span class="ui">Computer</span> › <span class="ui">Proprietà</span> › <span class="ui">Gestione dispositivi</span>.
         <figure>
-          <div class="mock dlg" role="img" aria-label="Gestione dispositivi: le voci con il triangolo giallo hanno bisogno di un driver">
+          <div class="mock dlg" role="img" aria-label="Gestione dispositivi: un triangolo giallo indica un problema da verificare.">
             <div class="tb"><span>Gestione dispositivi</span><i>✕</i></div>
             <div class="tree">
               <div>🖥️ NOME-PC</div>
@@ -1118,30 +1262,15 @@ dd{margin:3px 0 0;color:var(--muted)}
               <div class="l1">▸ Schede video</div>
             </div>
           </div>
-          <figcaption>Ogni triangolo giallo è un driver da installare. «Controller Ethernet» è la scheda di rete: installa quella per prima.</figcaption>
+          <figcaption>Un triangolo giallo segnala un problema. Fai controllare i driver del produttore e gli eventuali componenti di Parallels rimasti sul PC.</figcaption>
         </figure>
       </li>
-      <li>Se non l'hai fatto nel Passo 0, disinstalla <b>Parallels Tools</b>: <span class="ui">Pannello di controllo</span> › <span class="ui">Programmi e funzionalità</span> › <span class="ui">Parallels Tools</span> › <span class="ui">Disinstalla</span>, poi riavvia. Se la disinstallazione non parte, lascia perdere: di solito non dà problemi.</li>
-      <li>Se il disco del PC è più grande di quello virtuale, recupera lo spazio in più: <span class="ui">Start</span> › tasto destro su <span class="ui">Computer</span> › <span class="ui">Gestione</span> › <span class="ui">Gestione disco</span> › tasto destro su <b>C:</b> › <span class="ui">Estendi volume…</span> › <span class="ui">Avanti</span> › <span class="ui">Avanti</span> › <span class="ui">Fine</span>.
-        <figure>
-          <div class="mock dm" role="img" aria-label="Gestione disco: tasto destro su C e scegliere Estendi volume per usare lo spazio non allocato">
-            <div class="tb"><span>Gestione disco</span><i>✕</i></div>
-            <div class="bd">
-              <div class="dh"><b>Disco 0</b> · Base · 465 GB · Online</div>
-              <div class="disk">
-                <div class="pt rs"><b>Riservato per il sistema</b>100 MB</div>
-                <div class="pt pick"><b>(C:)</b>64 GB NTFS</div>
-                <div class="pt na"><b>401 GB</b>Non allocato</div>
-              </div>
-              <div class="ctx"><div class="dis">Apri</div><div class="dis">Esplora</div><hr><div class="hl">Estendi volume…</div><div>Riduci volume…</div><hr><div>Proprietà</div></div>
-            </div>
-          </div>
-          <figcaption>Lo spazio «Non allocato» (a righe) viene aggiunto a C:. I numeri sono solo un esempio.</figcaption>
-        </figure>
-      </li>
-      <li>Se Windows chiede l'<b>attivazione</b>, segui le istruzioni. Se via Internet non riesce, tra le altre opzioni scegli l'attivazione <b>per telefono</b>. La licenza vale per un solo computer alla volta: non usarla più anche nella macchina virtuale.</li>
+      <li><b>File.</b> Apri documenti e foto che riconosci. Confronta il contenuto con quello atteso alla data dell’immagine, comprese le <a href="#mac">cartelle condivise del Mac</a>.</li>
+      <li><b>Programmi.</b> Avvia quelli importanti e prova ad aprire i tuoi archivi. Alcuni programmi richiedono un’importazione o una nuova configurazione.</li>
+      <li><b>Licenze.</b> Verifica lo stato di attivazione in <span class="ui">Computer</span> › <span class="ui">Proprietà</span> e nei programmi. Per eventuali problemi usa l’assistenza ufficiale. Non è garantita la riattivazione.</li>
     </ol>
-    <div class="callout ok big"><div class="ico">🎉</div><div><b>Fatto!</b> Il PC ora contiene tutto quello che c'era nella macchina virtuale.</div></div>
+    <p class="expect"><b>Cosa dovresti vedere</b>Il PC si riavvia anche senza supporti esterni, i dispositivi funzionano e i programmi aprono i file giusti. Finché non hai verificato tutto, conserva la macchina virtuale, il disco originale e i backup.</p>
+    <div class="pager"><a class="back" href="#problemi">Ho un problema</a><a class="next" href="#top">Fine</a></div>
   </section>
 
   <section class="card t-red" id="problemi">
@@ -1149,90 +1278,166 @@ dd{margin:3px 0 0;color:var(--muted)}
       <div class="sec-icon">🆘</div>
       <div><h2>Se qualcosa va storto</h2><p class="sec-sub">Tocca il problema per vedere la soluzione</p></div>
     </div>
-    <div class="callout info"><div class="ico">📸</div><div>Se compare un errore, <b>fai una foto allo schermo</b> e mandala su WhatsApp a chi ti ha inviato questa guida.</div></div>
-    <details class="faq"><summary>📭 Strada A: il backup non compare nell'elenco</summary>
-      <div class="a"><p>Controlla che il disco del backup sia collegato e attendi qualche secondo. Se ancora non compare, il backup contiene solo l'immagine del sistema: usa il <a href="#a-m2">metodo 2 della strada A</a>.</p></div></details>
-    <details class="faq"><summary>🔒 Strada A: «Non si dispone delle autorizzazioni…» e «Continua» non funziona</summary>
-      <div class="a"><p>Probabilmente l'immagine è stata collegata con «Sola lettura». Riavvia il PC, ricollegala senza quella spunta (<a href="#a-m2">metodo 2</a>) e riprova.</p></div></details>
-    <details class="faq"><summary>⌨️ Tastiera o mouse non rispondono, oppure un errore parla di un driver mancante</summary>
-      <div class="a"><p><b>Durante il ripristino:</b> collega chiavetta, disco, tastiera e mouse a porte <b>USB 2.0</b> e riprova. Se il PC ha solo porte USB 3, probabilmente è troppo recente per Windows 7: vedi il <a href="#pianob">Piano B</a>.</p><p><b>Dopo il ripristino, con Windows avviato:</b> probabilmente sono rimasti i driver di Parallels. Nella macchina virtuale disinstalla Parallels Tools (<a href="#p0-tools">Passo 0 · Parallels Tools</a>), crea una nuova immagine e ripeti il ripristino.</p></div></details>
-    <details class="faq"><summary>🔍 Non trova l'immagine di sistema</summary>
-      <div class="a"><p>Controlla che il disco del backup sia collegato e che la cartella <b>WindowsImageBackup</b> sia nella cartella principale del disco. Prova un'altra porta USB e ricomincia dal <a href="#passo2">Passo 2</a>.</p></div></details>
-    <details class="faq"><summary>🧬 Un errore parla di «firmware» (BIOS/EFI)</summary>
-      <div class="a"><p>La chiavetta è partita nella modalità sbagliata. Controlla cosa hai annotato nel <a href="#p0-disk">Passo 0</a> (BIOS o UEFI), sistema il <a href="#passo1">BIOS</a>, poi riavvia e nel menu di avvio scegli <b>l'altra voce</b> della chiavetta (con o senza «UEFI»).</p></div></details>
-    <details class="faq"><summary>💽 «Impossibile trovare un disco…» o disco troppo piccolo</summary>
-      <div class="a"><p>Se il disco del PC è più piccolo di «Riservato per il sistema» + «C:» della macchina virtuale, riduci C: e crea una nuova immagine (<a href="#p0-disk">Passo 0 · controllo del disco</a>). Se invece Windows 7 non vede proprio il disco, nel BIOS imposta <b>SATA Mode</b> su <b>AHCI</b>. I dischi <b>NVMe</b> non sono supportati da Windows 7: in quel caso vedi il <a href="#pianob">Piano B</a>.</p></div></details>
-    <details class="faq" id="faq-7b"><summary>🟦 Schermata blu con il codice 0x0000007B</summary>
-      <div class="a"><p>Nel BIOS imposta <b>SATA Mode</b> su <b>IDE</b> (o «Compatibility») e riavvia. Se non cambia nulla, rimetti <b>AHCI</b> e chiedi aiuto a un tecnico: dovrà preparare la macchina virtuale per il nuovo hardware (articolo Microsoft KB922976) e rifare l'immagine.</p></div></details>
-    <details class="faq"><summary>🔁 Windows non parte o si riavvia di continuo</summary>
-      <div class="a"><p>Avvia dalla chiavetta › <span class="ui">Ripristina il computer</span> › prima opzione (strumenti di ripristino) › <span class="ui">Ripristino all'avvio</span>. Si può ripetere 2–3 volte.</p><p>Per leggere il codice d'errore: all'accensione premi più volte <kbd>F8</kbd> e scegli l'opzione che disattiva il riavvio automatico.</p></div></details>
-    <details class="faq"><summary>🌐 Dopo il ripristino non c'è Internet</summary>
-      <div class="a"><p>Manca il driver della scheda di rete: installalo dalla chiavetta preparata prima (vedi <a href="#serve">Cosa serve</a>).</p></div></details>
-    <details class="faq"><summary>🔑 Windows chiede l'attivazione o dice che la copia non è originale</summary>
-      <div class="a"><p>Succede spesso dopo un cambio di hardware. Prova <span class="ui">Start</span> › tasto destro su <span class="ui">Computer</span> › <span class="ui">Proprietà</span> › attivazione. Se via Internet non riesce, nella stessa finestra cerca le altre opzioni e usa il <b>sistema telefonico automatico</b>.</p><p>L'attivazione di Windows 7 oggi può anche essere rifiutata. Se la licenza era «OEM», cioè preinstallata su un altro computer, non si può trasferire: serve un product key valido.</p></div></details>
-    <details class="faq"><summary>💿 Non ho il DVD o il file ISO di Windows 7</summary>
-      <div class="a"><p>Microsoft non lo distribuisce più. Se Windows 7 è a <b>64 bit</b>, puoi provare con una chiavetta di installazione di <b>Windows 10 o 11</b>: avviala nella stessa modalità annotata nel <a href="#p0-disk">Passo 0</a> (BIOS o UEFI), poi <span class="ui">Avanti</span> › <span class="ui">Ripristina il computer</span> › <span class="ui">Risoluzione dei problemi</span> › <span class="ui">Opzioni avanzate</span> › <span class="ui">Ripristino immagine del sistema</span>. Da lì i passaggi sono simili. Può funzionare, ma non è garantito.</p></div></details>
+    <a class="return-step" hidden>‹ Torna al passaggio</a>
+    <div class="callout danger"><div><strong>Proteggi il disco del backup.</strong>Se Windows chiede di inizializzarlo, formattarlo o ripararlo, scegli Annulla. Non staccare il cavo durante un’operazione in corso.</div></div>
+    <div class="options">
+      <a href="#manca">Non vedo il disco, il backup o un file ›</a>
+      <a href="#mac">Mancano i documenti che vedevo sul Mac ›</a>
+    </div>
+    <details class="faq"><summary>Windows chiede di sostituire un file</summary>
+      <div class="a">Annulla. Crea una cartella vuota sul Desktop del PC e sceglila come <a href="#destinazione">destinazione</a>. Non scegliere il percorso originale.</div>
+    </details>
+    <details class="faq"><summary>Non ho il permesso di aprire una cartella</summary>
+      <div class="a">Se ti chiede accesso permanente, scegli <b>Annulla</b>. Non modificare i permessi del backup. Se hai collegato un VHD, mantieni «Sola lettura» e <a href="#scollega">scollegalo</a>. Chiedi aiuto per lavorare su una copia, soprattutto se i dati sono cifrati.</div>
+    </details>
+    <details class="faq"><summary>Mi serve un DVD per recuperare le foto?</summary>
+      <div class="a">No. Se Windows 7 sul PC si avvia, per <a href="#stradaA">recuperare i file dal backup</a> ti basta il disco esterno. Il supporto di avvio riguarda il ripristino completo.</div>
+    </details>
+    <h3>Ripristino completo con assistenza</h3>
+    <details class="faq"><summary>Non trovo l’immagine o il disco è troppo piccolo</summary>
+      <div class="a">Fai controllare la cartella <b>WindowsImageBackup</b>, il nome, la data, i driver del disco e la capacità di destinazione. Non ridurre le partizioni e non inizializzare il disco. <a href="#serve">Rivedi i controlli sul PC</a>.</div>
+    </details>
+    <details class="faq"><summary>Windows segnala un problema di avvio o di firmware</summary>
+      <div class="a">Fai confrontare la modalità del supporto con quella dell’immagine, BIOS o UEFI. Non cambiare le impostazioni per tentativi. Se il PC non è compatibile, <a href="#pianob">considera le alternative</a>.</div>
+    </details>
+    <details class="faq" id="faq-7b"><summary>Schermata blu, riavvii, tastiera o mouse bloccati</summary>
+      <div class="a">Non ripetere la formattazione e non cambiare la modalità del disco. Annota il messaggio e chiedi al tecnico di controllare driver e compatibilità. Se serve, fai rimettere il disco originale a PC spento.</div>
+    </details>
+    <details class="faq"><summary>Windows o un programma chiede l’attivazione</summary>
+      <div class="a">Fai verificare la licenza e i metodi di attivazione disponibili con il produttore. Non condividere codici personali o chiavi di licenza.</div>
+    </details>
+    <p class="hint">Per chiedere aiuto puoi fotografare il messaggio di errore, coprendo nomi, dati personali e codici di licenza.</p>
+    <div class="pager"><a class="back" href="#top">Torna all’inizio</a></div>
   </section>
 
   <section class="card t-cyan" id="pianob">
     <div class="sec-head">
-      <div class="sec-icon">B</div>
-      <div><h2>Piano B: PC troppo moderno?</h2><p class="sec-sub">Se Windows 7 proprio non parte</p></div>
+      <div class="sec-icon" aria-hidden="true">↩</div>
+      <h2>Alternative senza sostituire Windows</h2>
     </div>
-    <p>Se il PC non ha la modalità Legacy/CSM, ha solo porte USB 3 o un disco NVMe, <b>non forzare</b>. Lascia il suo Windows 10/11 e usa Windows 7 dentro una <b>macchina virtuale gratuita</b>, per esempio <b>VirtualBox</b>: crea una VM con un disco grande almeno quanto quello originale e ripristina lì la stessa immagine, con la procedura del Passo 2.</p>
-    <p>In alternativa esistono programmi a pagamento con la funzione <b>«Universal Restore»</b> (ad esempio di Acronis o AOMEI), che adattano il backup a hardware diverso.</p>
-    <div class="callout warn"><div class="ico">👨‍🔧</div><div>Per il Piano B conviene farsi aiutare da qualcuno esperto.</div></div>
+    <p>Se il PC non è compatibile o non hai un modo sicuro per tornare indietro, <b>tieni il Windows attuale</b>. Recupera i file e reinstalla solo i programmi necessari, se disponibili.</p>
+    <p>Se un vecchio programma è indispensabile, valuta con un tecnico se mantenere la macchina virtuale sul Mac o provarne una separata sul PC, nel rispetto delle licenze. Non è un ripristino sul PC fisico.</p>
+    <p class="hint">Non acquistare un programma dando per scontato che legga questo backup. Per esempio, il ripristino di sistema di <a href="https://www.ubackup.com/it/help/ripristino-sistema.html">AOMEI Backupper</a> richiede un’immagine creata con quel programma.</p>
+    <div class="pager"><a class="back" href="#serve">Indietro</a><a class="next" href="#stradaA">Recupera i file</a></div>
   </section>
 
-  <details class="faq gloss" id="glossario"><summary>📖 Parole difficili, spiegate semplici</summary>
-    <div class="a"><dl>
-      <dt>Macchina virtuale (VM)</dt><dd>Un computer «simulato» dentro un altro: qui Windows 7 gira dentro il Mac grazie a Parallels.</dd>
-      <dt>Istantanea</dt><dd>Una «foto» della macchina virtuale in un certo momento: permette di riportarla esattamente com'era.</dd>
-      <dt>Immagine di sistema</dt><dd>Una copia completa del disco (Windows, programmi e file) da cui si può ricreare tutto.</dd>
-      <dt>File .vhd</dt><dd>Il file in cui è salvata l'immagine di sistema: Windows lo può aprire come se fosse un disco vero.</dd>
-      <dt>BIOS / UEFI</dt><dd>Il programma di base del PC: si apre premendo un tasto appena acceso.</dd>
-      <dt>Legacy / CSM</dt><dd>La modalità di avvio «classica», quella che serve a Windows 7.</dd>
-      <dt>Secure Boot</dt><dd>Una protezione dei PC moderni che impedisce l'avvio di Windows 7: va disattivata.</dd>
-      <dt>AHCI / IDE</dt><dd>Due modi diversi in cui il PC «parla» con il disco.</dd>
-      <dt>Driver</dt><dd>Piccoli programmi che fanno funzionare i componenti del PC: rete, video, audio…</dd>
-    </dl></div>
-  </details>
+  <section class="card t-cyan" id="glossario">
+    <div class="sec-head"><div class="sec-icon" aria-hidden="true">i</div><h2>Parole utili</h2></div>
+    <a class="return-step" hidden>‹ Torna al passaggio</a>
+    <dl>
+      <dt>Macchina virtuale</dt><dd>Il Windows che usavi sul Mac dentro Parallels.</dd>
+      <dt>Disco del backup</dt><dd>Il disco esterno con la copia già fatta. È la sorgente da leggere, non la destinazione da cancellare.</dd>
+      <dt>Desktop</dt><dd>Lo sfondo con le icone che vedi dopo l’accesso a Windows. Sul Mac si chiama Scrivania.</dd>
+      <dt>Percorso</dt><dd>Il posto in cui si trova un file o una cartella.</dd>
+      <dt>Backup dei file</dt><dd>Una copia dei file e delle cartelle inclusi nella procedura guidata. Puoi recuperarli anche singolarmente.</dd>
+      <dt>Immagine di sistema</dt><dd>La copia dei volumi inclusi, con Windows, programmi e dati alla data del backup. Ripristinarla sostituisce il contenuto delle unità interessate.</dd>
+      <dt>File VHD</dt><dd>Un disco virtuale contenuto nell’immagine. In sola lettura puoi consultarlo senza scriverci sopra.</dd>
+      <dt>Supporto di avvio</dt><dd>Una chiavetta o un DVD che permette di aprire gli strumenti di recupero anche se il PC non parte.</dd>
+      <dt>BIOS e UEFI</dt><dd>Due modalità di avvio. Per il ripristino completo la modalità deve corrispondere a quella dell’immagine.</dd>
+      <dt>Driver</dt><dd>Software che permette a Windows di usare i componenti del computer.</dd>
+    </dl>
+    <div class="pager"><a class="back" href="#top">Torna all’inizio</a></div>
+  </section>
+
+  <section class="card t-blue" id="fonti">
+    <div class="sec-head"><div class="sec-icon" aria-hidden="true">📚</div><h2>Fonti e limiti della guida</h2></div>
+    <a class="return-step" hidden>‹ Torna al passaggio</a>
+    <p>Le schermate sono illustrazioni, non fotografie del tuo PC. Menu e diciture possono variare. Questa guida non certifica che il backup sia completo o che il nuovo hardware sia compatibile.</p>
+    <h3>Recuperare i file</h3>
+    <ul>
+      <li><a href="https://www.asus.com/it/support/faq/1038976/">ASUS · Recupero da un altro backup di Windows 7</a></li>
+      <li><a href="https://kb.parallels.com/en/6912">Parallels · Cartelle condivise tra Mac e Windows</a></li>
+      <li><a href="https://learn.microsoft.com/it-it/windows-server/storage/disk-management/manage-virtual-hard-disks">Microsoft · Collegare e scollegare un VHD</a></li>
+      <li><a href="https://learn.microsoft.com/it-it/troubleshoot/windows-server/windows-security/dont-have-permission-access-folder">Microsoft · Perché «Continua» modifica i permessi</a></li>
+    </ul>
+    <h3>Ripristino con assistenza</h3>
+    <ul>
+      <li><a href="https://learn.microsoft.com/it-it/troubleshoot/windows-server/backup-and-storage/how-to-restore-windows-installation">Microsoft · Windows 7, hardware e modalità di avvio</a></li>
+      <li><a href="https://learn.microsoft.com/en-nz/answers/questions/2414328/system-image-restore-when-size-of-c-drive-changed">Microsoft Q&amp;A · Capacità del disco di destinazione</a></li>
+      <li><a href="https://learn.microsoft.com/en-ie/answers/questions/2614118/issue-with-system-image-recovery-tools">Microsoft Q&amp;A · Quando serve un supporto esterno</a></li>
+      <li><a href="https://kb.parallels.com/en/129252">Parallels · Limiti del supporto per Windows meno recenti</a></li>
+      <li><a href="https://learn.microsoft.com/it-it/lifecycle/products/windows-7">Microsoft · Fine del supporto per Windows 7</a></li>
+    </ul>
+    <div class="pager"><a class="back" href="#top">Torna all’inizio</a></div>
+  </section>
 
   <footer class="foot">
-    <div class="callout warn"><div class="ico">🔒</div><div><b>Sicurezza:</b> Windows 7 non riceve aggiornamenti di sicurezza dal 2020. Meglio non usarlo per banca, email e navigazione.</div></div>
-    <p>Guida passo-passo · verificata a dicembre 2026 con Parallels Desktop 26</p>
+    <p>Windows 7 non è più supportato. Tieni il PC offline e consulta la guida dal telefono.</p>
+    <a href="#fonti">Fonti e limiti della guida</a>
   </footer>
 </main>
 
-<a class="totop" href="#top" aria-label="Torna all'inizio">↑</a>
+<dialog class="viewer" aria-labelledby="zoom-title">
+  <div class="viewer-tools">
+    <b id="zoom-title">Schermata ingrandita</b>
+    <button type="button" class="close-zoom" autofocus>Chiudi ×</button>
+  </div>
+  <div class="pan" tabindex="0"></div>
+  <p class="hint">Scorri l’immagine per vedere i dettagli.</p>
+</dialog>
 
 <script>
-(function () {
-  var d = document;
+const checks = document.getElementById('controlli');
+const viewer = document.querySelector('.viewer');
+const pan = viewer.querySelector('.pan');
+let currentStep;
 
-  // Ricorda le voci spuntate e le scelte annotate (se il browser lo permette)
-  try {
-    var KEY = 'guida-w7-checklist';
-    var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-    var boxes = d.querySelectorAll('.checklist input, .note input');
-    for (var i = 0; i < boxes.length; i++) {
-      (function (c) {
-        var radio = c.type === 'radio';
-        var k = radio ? 'r:' + c.name : c.id;
-        if (radio ? saved[k] === c.value : saved[k]) c.checked = true;
-        c.addEventListener('change', function () {
-          saved[k] = radio ? c.value : c.checked;
-          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (x) {}
-        });
-      })(boxes[i]);
-    }
-  } catch (x) {}
+// Le conferme valgono solo per la visita corrente a questo passaggio.
+function changeStep() {
+  checks.reset();
+  if (viewer.open) viewer.close();
+  const target = document.querySelector(':target');
+  if (target instanceof HTMLDetailsElement) target.open = true;
+  const section = target && target.closest('section');
+  if (!section || section.id === 'strade') {
+    currentStep = null;
+    return;
+  }
+  const back = section.querySelector('.return-step');
+  if (back) {
+    back.hidden = !currentStep;
+    if (currentStep) back.href = '#' + currentStep;
+  } else {
+    currentStep = section.id;
+  }
+  section.tabIndex = -1;
+  section.focus({preventScroll: true});
+}
+window.addEventListener('pageshow', changeStep);
+window.addEventListener('hashchange', changeStep);
 
-  window.addEventListener('beforeprint', function () {
-    var ds = d.querySelectorAll('details');
-    for (var i = 0; i < ds.length; i++) ds[i].open = true;
+if (viewer.showModal) {
+  viewer.querySelector('.close-zoom').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
   });
-})();
+  document.querySelectorAll('figure .mock').forEach(screen => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'enlarge';
+    button.textContent = '＋ Ingrandisci';
+    button.setAttribute('aria-label', 'Ingrandisci: ' + screen.getAttribute('aria-label'));
+    button.setAttribute('aria-haspopup', 'dialog');
+    screen.after(button);
+    screen.parentElement.classList.add('can-zoom');
+    function enlarge() {
+      pan.replaceChildren(screen.cloneNode(true));
+      viewer.showModal();
+      pan.scrollTo(0, 0);
+    }
+    screen.addEventListener('click', enlarge);
+    button.addEventListener('click', enlarge);
+  });
+}
+
+let closedDetails = [];
+window.addEventListener('beforeprint', () => {
+  closedDetails = document.querySelectorAll('details:not([open])');
+  closedDetails.forEach(detail => detail.open = true);
+});
+window.addEventListener('afterprint', () => {
+  closedDetails.forEach(detail => detail.open = false);
+});
 </script>
 </body>
 </html>
